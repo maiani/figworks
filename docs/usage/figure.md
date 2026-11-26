@@ -97,6 +97,13 @@ panel.add(circuit, id="circuit", fit="none")  # 8 pt labels print at 8 pt
 panel.add(equation, id="hamiltonian", fit="none", align="north")
 ```
 
+A `Figure` is a source too, so one figure can be placed inside another
+without writing it to a file; colliding ids are made unique:
+
+```python
+panel.add(device_figure, id="device", fit="none")
+```
+
 Content larger than its panel then overhangs it rather than shrinking. `align`
 names the point of the content that sits on the same point of the panel:
 `"center"` (the default), `"north"`, `"south"`, `"east"`, `"west"`, and the

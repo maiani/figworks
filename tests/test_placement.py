@@ -99,3 +99,14 @@ def test_natural_matplotlib_is_the_tight_export_unless_the_canvas_is_asked_for()
     canvas = panel.add(mpl_to_svg(plot, bbox_inches=None), id="canvas", fit="none")
     assert canvas.get("data-figworks-source-box") == "0 0 144 144"
     assert canvas.get("transform").startswith("translate(0 0)")
+
+
+def test_a_figure_is_a_source_another_figure_can_place() -> None:
+    inner = Figure("40mm", "30mm")
+    inner.text("inner", "5mm", "10mm", id="caption")
+    outer = Figure("100mm", "60mm")
+    outer.text("outer", "50mm", "10mm", id="caption")
+    node = outer.panel("p", "10mm", "10mm", "40mm", "30mm").add(inner, id="nested", fit="none")
+    assert node.get("transform").startswith("translate(37.7953 37.7953)")
+    ids = outer.document.root.xpath("//@id")
+    assert len(ids) == len(set(ids)), "the inner caption's id is made unique"

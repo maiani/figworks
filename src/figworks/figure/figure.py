@@ -437,6 +437,10 @@ class Figure:
             resolve_fonts=resolve_fonts,
         )
 
+    def to_svg_document(self) -> str:
+        """This figure as an SVG document, so another figure can place it as a source."""
+        return self.document.to_string()
+
     def save(self, path: str | Path, dpi: int = 300) -> None:
         """Write the figure as ``.svg``, ``.pdf``, or ``.png``.
 

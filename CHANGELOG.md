@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Figure.polyline` and `Figure.path` take their points and path data
   positionally, like the element factories.
 - The README and getting-started guide show how to install with uv and pixi.
+- A `Figure` is itself a source, through `to_svg_document()`: one figure can
+  be placed inside another with `add`, without writing it to a file.
 
 ### Changed
 

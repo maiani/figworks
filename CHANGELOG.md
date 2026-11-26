@@ -15,9 +15,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   millimetres, even after its transform has been edited. `outside-page` now
   also covers such sources and text anchors, offsets and transforms included,
   so a panel letter pushed off the canvas is caught.
+- An `Anchor` is a coordinate pair: `x, y = panel.nw` and `panel.nw[0]` work.
+- Element attributes can be written in SVG spelling through a dictionary,
+  `**{"text-anchor": "middle"}`, as well as in Python spelling. Giving one
+  attribute in both is an error.
+- `Figure.polyline` and `Figure.path` take their points and path data
+  positionally, like the element factories.
 
 ### Changed
 
+- `Figure.line`, `polyline`, and `path` are stroked in the theme's ink at its
+  data line weight unless `stroke` or `stroke_width` is given, as arrows
+  already were, and a polyline is unfilled unless `fill` is given. A line
+  without a stroke used to be invisible.
 - A `fit="none"` placement records the box it was given, for preflight, in
   `data-figworks-allocation` and `data-figworks-source-box` attributes, and
   through `Panel.add` its panel in `data-figworks-panel`.

@@ -37,7 +37,8 @@ transparent either way, so this one rectangle is the whole page.
 ### Adding content
 
 `Figure` offers convenience methods that append native SVG elements to the
-document, apply the active theme, and accept unit-aware coordinates:
+document and accept unit-aware coordinates. Text takes its font from the theme,
+and lines, polylines, and paths their stroke (see [Native elements](elements.md)):
 
 ```python
 fig.text("Some text", x="10mm", y="5mm", id="caption")
@@ -117,3 +118,17 @@ fig.arrow(id="link", start=panel.south, end=panel.east)
 
 You can also pass raw `(x, y)` tuples anywhere an anchor is accepted; unit-aware
 values (`"5mm"`) are resolved automatically.
+
+An anchor is itself a coordinate pair in SVG pixels, so it unpacks and indexes
+like one; its `name` is not one of the coordinates:
+
+```python
+x, y = panel.nw
+assert panel.nw[0] == panel.nw.x and panel.nw.name == "main.nw"
+```
+
+`fig.label("a", panel.nw)` offsets the letter from the anchor by the theme's
+`dx` and `dy`, so a panel at the canvas edge can push its letter off the page.
+Leave a margin, or pass `dx` and `dy`. Labels are never moved to fit, so
+letters stay aligned across panels; preflight reports a label whose anchor is
+off the page, though not one whose glyphs merely cross the edge.

@@ -44,10 +44,29 @@ tokens.
 
 ## Adding through the figure
 
-The same elements can be added through `Figure` convenience methods, which
-wire up the theme automatically:
+The same elements can be added through `Figure` methods, which take the same
+arguments and append the element to the document:
 
 ```python
 fig.rect(x=5, y=5, width=20, height=10, id="box")
 fig.circle(cx=5, cy=5, r=2, fill="red")
+fig.line(x1=0, y1=0, x2=10, y2=10)  # the theme's ink and data line weight
+fig.polyline([(0, 0), (5, 5), (10, 0)], stroke_width="1pt")
 ```
+
+Lines, polylines, paths, and arrows are stroked in the theme's ink at its data
+line weight unless you pass `stroke` or `stroke_width`, and a polyline is left
+unfilled unless you pass `fill`. Rectangles, circles, and ellipses take exactly
+the attributes you pass. Text and panel labels take their font, size, and
+weight from the theme.
+
+Attributes can be written in Python spelling (`text_anchor`, `font_size`) or,
+through a dictionary, in SVG spelling:
+
+```python
+fig.text("title", "20mm", "10mm", **{"text-anchor": "middle", "font-size": "8pt"})
+```
+
+Giving one attribute in both spellings is an error. `None` omits an
+attribute, a theme default included: `fig.text("x", 0, 0, font_family=None)`
+inherits its family from the enclosing SVG.

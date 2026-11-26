@@ -4,9 +4,7 @@ from figworks import Figure
 
 figure = Figure("85mm", "45mm")
 figure.text("Too small after placement", "10mm", "15mm", id="caption", font_size="4pt")
-figure.line(
-    x1="10mm", y1="20mm", x2="65mm", y2="20mm", stroke="black", stroke_width="0.1pt", id="curve"
-)
+figure.line(x1="10mm", y1="20mm", x2="65mm", y2="20mm", stroke_width="0.1pt", id="curve")
 figure.rect(x="80mm", y="25mm", width="15mm", height="10mm", id="outside")
 
 report = figure.check()

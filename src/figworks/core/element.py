@@ -104,9 +104,15 @@ def svg_to_lxml(
     return node
 
 
-def svg_kwargs(attrs: dict[str, Any]) -> dict[str, Any]:
-    """Drop empty (``None``) values before passing attrs to svg.py constructors."""
-    return {key: value for key, value in attrs.items() if value is not None}
+def svg_kwargs(attrs: dict[str, Any], *, drop_none: bool = True) -> dict[str, Any]:
+    """Normalize SVG attribute spelling and drop empty values for svg.py."""
+    result: dict[str, Any] = {}
+    for key, value in attrs.items():
+        name = key.replace("-", "_")
+        if name in result:
+            raise ValueError(f"Duplicate SVG attribute spelling: {key!r}")
+        result[name] = value
+    return {key: value for key, value in result.items() if value is not None or not drop_none}
 
 
 def register_ns(root: etree._Element | None = None) -> None:

@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any, Literal
 
 from figworks._export import svg_to_pdf, svg_to_png
 from figworks.core.document import SVGDocument
-from figworks.core.element import svg_to_lxml, validate_ids
+from figworks.core.element import svg_kwargs, svg_to_lxml, validate_ids
 from figworks.core.selectors import Selection
 from figworks.core.units import px_decimal, to_px
 from figworks.elements.arrows import ensure_arrow_marker, line_arrow
@@ -125,6 +125,7 @@ class Figure:
         class_: str | None = None,
         **attrs: Any,
     ) -> etree._Element:
+        attrs = svg_kwargs(attrs, drop_none=False)
         attrs.setdefault("font_family", self.theme.font_family)
         attrs.setdefault("font_size", self.theme.base_font_size)
         node = text_element(text, x=to_px(x), y=to_px(y), id=id, class_=class_, **attrs)
@@ -148,6 +149,7 @@ class Figure:
         """
         x, y = self._point(anchor)
         style = self.theme.panel_label
+        attrs = svg_kwargs(attrs, drop_none=False)
         attrs.setdefault("font_family", self.theme.font_family)
         attrs.setdefault("font_size", self.theme.panel_label_font_size)
         attrs.setdefault("font_weight", style.weight)
@@ -174,8 +176,7 @@ class Figure:
         """
         x1, y1 = self._point(start)
         x2, y2 = self._point(end)
-        attrs.setdefault("stroke", self.theme.stroke)
-        attrs.setdefault("stroke_width", self.theme.stroke_width)
+        attrs = self._stroked(attrs)
         head = self.theme.arrow
         marker = ensure_arrow_marker(
             self.document, attrs["stroke"], length=head.head_length, width=head.head_width
@@ -184,8 +185,16 @@ class Figure:
             line_arrow(x1, y1, x2, y2, marker=str(marker.get("id")), id=id, class_=class_, **attrs)
         )
 
+    def _stroked(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        """``attrs`` with the theme's stroke and width unless given; ``None`` omits one."""
+        attrs = svg_kwargs(attrs, drop_none=False)
+        attrs.setdefault("stroke", self.theme.stroke)
+        attrs.setdefault("stroke_width", self.theme.stroke_width)
+        return attrs
+
     def line(self, **attrs: Any) -> etree._Element:
-        return self.document.append(line(**attrs))
+        """A straight line, stroked in the theme's ink and data line weight unless given."""
+        return self.document.append(line(**self._stroked(attrs)))
 
     def rect(self, **attrs: Any) -> etree._Element:
         return self.document.append(rect(**attrs))
@@ -196,11 +205,17 @@ class Figure:
     def ellipse(self, **attrs: Any) -> etree._Element:
         return self.document.append(ellipse(**attrs))
 
-    def polyline(self, **attrs: Any) -> etree._Element:
-        return self.document.append(polyline(**attrs))
+    def polyline(
+        self, points: list[tuple[str | int | float, str | int | float]] | str, **attrs: Any
+    ) -> etree._Element:
+        """A line through ``points``, stroked as :meth:`line` and unfilled unless given."""
+        attrs = self._stroked(attrs)
+        attrs.setdefault("fill", "none")
+        return self.document.append(polyline(points, **attrs))
 
-    def path(self, **attrs: Any) -> etree._Element:
-        return self.document.append(path(**attrs))
+    def path(self, d: str, **attrs: Any) -> etree._Element:
+        """A path, stroked as :meth:`line` unless given; its fill is SVG's, black."""
+        return self.document.append(path(d, **self._stroked(attrs)))
 
     def define(self, element: svg.Element) -> str:
         """Put an svg.py element in ``<defs>`` and return ``url(#id)``.

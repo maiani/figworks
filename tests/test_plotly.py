@@ -1,6 +1,5 @@
 import builtins
 import os
-import shutil
 
 import pytest
 from lxml import etree
@@ -12,6 +11,12 @@ from figworks.plotly import plotly_to_svg
 pio = pytest.importorskip("plotly.io")
 go = pytest.importorskip("plotly.graph_objects")
 pytest.importorskip("kaleido")
+
+# A real export starts a browser. CI points BROWSER_PATH at Kaleido's own Chrome;
+# elsewhere a system Chromium (e.g. a snap) often cannot start, so opt in explicitly.
+real_export = pytest.mark.skipif(
+    not os.environ.get("BROWSER_PATH"), reason="set BROWSER_PATH to run real Plotly exports"
+)
 
 
 def test_export_normalizes_ids_and_references_without_changing_text(monkeypatch):
@@ -50,11 +55,8 @@ def test_missing_dependency_has_install_hint(monkeypatch):
         plotly_to_svg({})
 
 
+@real_export
 def test_real_export_is_repeatable_editable_and_composable(tmp_path):
-    if not os.environ.get("BROWSER_PATH") and not any(
-        shutil.which(name) for name in ("google-chrome", "chromium", "chromium-browser", "chrome")
-    ):
-        pytest.skip("Chrome/Chromium is required for the real Plotly export test")
     plot = go.Figure(go.Scatter(x=[0, 1, 2], y=[0, 1, 0], mode="lines+markers"))
     theme = load_theme()
     plot.update_layout(xaxis_title="Time", template=theme.plotly())
@@ -91,11 +93,8 @@ def test_real_export_is_repeatable_editable_and_composable(tmp_path):
         assert output.stat().st_size > 100
 
 
+@real_export
 def test_real_heatmap_colorbar_is_repeatable():
-    if not os.environ.get("BROWSER_PATH") and not any(
-        shutil.which(name) for name in ("google-chrome", "chromium", "chromium-browser", "chrome")
-    ):
-        pytest.skip("Chrome/Chromium is required for the real Plotly export test")
     plot = go.Figure(go.Heatmap(z=[[1, 2], [3, 4]]))
     first = plotly_to_svg(plot)
     assert first == plotly_to_svg(plot)

@@ -10,9 +10,10 @@ python -m pip install -e ".[dev]"
 
 ## Validation
 
-The real Plotly export tests also need the `plotly` extra and a working Chrome
-executable. See [browser setup](usage/plotly.md); keep `BROWSER_PATH` exported
-when running the suite. CI installs Chrome and selects it explicitly too.
+The two real Plotly export tests are skipped unless `BROWSER_PATH` names a
+working Chrome (see [browser setup](usage/plotly.md)); they also need the
+`plotly` extra. CI installs Kaleido's Chrome and sets `BROWSER_PATH`, so they
+always run there.
 
 ```bash
 ruff format --check .

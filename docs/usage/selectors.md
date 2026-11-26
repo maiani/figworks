@@ -51,7 +51,7 @@ fig.select("#phase-curve").set_style(stroke="#c2185b")  # the line, and its mark
 
 A descendant's `none` is kept, so recolouring a line with `fill` does not fill
 it, and a symbol's unfilled parts stay unfilled. Descendants that declare
-nothing inherit the new value as before. To change one attribute on the
+nothing inherit the new value. To change one attribute on the
 selected nodes only, use `set_attr`.
 
 ## Ids across sources

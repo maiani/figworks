@@ -29,7 +29,7 @@ of the declared size, so the document's physical size is unambiguous:
 
 | Source | Declared size | One user unit |
 | --- | --- | --- |
-| Matplotlib | `width="216pt"`: the tight bounding box, in pt | 1 pt |
+| Matplotlib | `width="216pt"`: the tight bounding box, or the whole canvas with `fit="axes"`, in pt | 1 pt |
 | VecTeX fragment | `width="4.56pt"` | 1 pt (TeX's output unit) |
 | VecView scene | `width="904.0"` (unitless) | 1 px; `cam.scale` px per world unit |
 | VecWire circuit | `width="86pt"` from `Circuit(86, 118)` | 1 pt |
@@ -43,7 +43,9 @@ How the source's declared size is used depends on the operation:
 
 | Operation | Size it ends up at | Declared size |
 | --- | --- | --- |
-| `Panel.add`, `Figure.add` | fitted into the box, uniform scale, centred | ignored |
+| `Panel.add`, `Figure.add` (`fit="content"`) | fitted into the box, uniform scale, centred | ignored |
+| `Panel.add`, `Figure.add` (`fit="axes"`) | a Matplotlib figure's axes frame fitted into the box | ignored |
+| `Panel.add`, `Figure.add` (`fit="none"`) | its declared physical size, aligned in the box | **honoured** |
 | `Figure.fill` (placeholder) | fitted into the placeholder's box | ignored |
 | `Figure.fill_plane` | stretched onto the plane's unit square | ignored |
 | `Figure.fill_slot` | its declared physical size | **honoured** |
@@ -51,14 +53,14 @@ How the source's declared size is used depends on the operation:
 
 Fitting reads only the viewBox: a Matplotlib figure about 3 in wide, placed in a
 40 mm wide panel, is drawn 40 mm wide, and its 10 pt tick labels shrink by the
-same factor. To keep type at its nominal size, make the panel the source's
-physical size, or size the source to the panel.
+same factor. To keep type at its nominal size, place it with `fit="none"`, make
+the panel the source's physical size, or size the source to the panel.
 
 Slots are where a source keeps its own size. An 8 pt VecTeX label stays 8 pt
 however its scene was scaled to fit: `fill_slot` divides out every scale between
 the slot and the page, and content a scene already holds in a slot has the
-scale of its import undone. The slot's anchor still moves with the scene. This relies on the source declaring its size with units;
-VecTeX before 0.2 wrote unitless lengths, so its labels came out at 3/4 size.
+scale of its import undone. The slot's anchor still moves with the scene. This
+relies on the source declaring its size with units.
 
 ## VecView scenes at 1:1
 

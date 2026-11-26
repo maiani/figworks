@@ -11,7 +11,7 @@ Inspect the dependency file and existing environment before installing anything:
 python -c 'import sys, figworks; print(sys.executable); print(figworks.__version__); print(figworks.__file__)'
 ```
 
-FigWorks 0.10 requires Python 3.12 or newer. A source checkout or installed wheel
+FigWorks requires Python 3.12 or newer. A source checkout or installed wheel
 works; the starter does not need the FigWorks repository on `PYTHONPATH`. This
 skill is bundled with the Python package. Copy it to any harness's skill folder
 with `python -m figworks.skill install DESTINATION`, where `DESTINATION` is the

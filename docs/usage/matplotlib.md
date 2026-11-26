@@ -104,7 +104,7 @@ artist = svg_to_image_artist(svg_text, gid="my-svg")
 # A replaceable drawing area placeholder:
 area = box_artist(50, 30, "region")
 
-# Or add a labelled placeholder rectangle straight onto an axes:
+# Or add a placeholder rectangle, exported with that gid, straight onto an axes:
 connect(ax, "region", 0.1, 0.1, 0.6, 0.6)
 ```
 

@@ -2,13 +2,15 @@
 
 ## Install
 
-Install the package with its dev tooling into a virtual environment:
+Install the package into a virtual environment:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
+python -m pip install figworks
 ```
+
+To work on FigWorks itself, see [Development](development.md).
 
 ## Quick start
 
@@ -63,6 +65,8 @@ at 96 per inch. [Units & sizes](usage/units.md) covers how each source's size is
 used when it is placed and exported.
 
 ```python
+from figworks.core.units import to_px
+
 to_px("25.4mm")  # 96.0
 to_px("1in")  # 96.0
 ```

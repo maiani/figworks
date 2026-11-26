@@ -35,11 +35,14 @@ uniformly, and centres it in the panel.
 VecView is available on PyPI:
 
 ```bash
-python -m pip install "vecview>=0.2"
+python -m pip install "vecview>=0.4"
 ```
 
 It is deliberately not a FigWorks dependency. FigWorks places any object exposing
 `to_svg_document()`, so the integration costs nothing when `vecview` is absent.
+VecView brings its own dependencies, Shapely among them: `No module named
+'shapely'` means VecView was installed into a different Python environment, or
+incompletely; reinstall it with that environment's `python -m pip`.
 
 ## Settings that matter when composing
 

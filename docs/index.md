@@ -22,7 +22,7 @@ changed by hand, and the figure rebuilds from source whenever you need it.
 
 The [gallery](gallery/index.md) shows journal figures from across the sciences:
 quantum devices, graphene, photonics, biophysics, neuroscience, exoplanets,
-reaction chemistry, the climate, and economics.
+reaction chemistry, the climate, economics, and electronics.
 
 ## The suite
 
@@ -63,19 +63,25 @@ FigWorks needs no adapter for any of them and none imports FigWorks.
 | Elements | Add text, labels, rects, lines, circles, ellipses, polylines, paths, and arrows. |
 | Export | Save to SVG, PDF, and PNG; display inline in notebooks. |
 
-## Empty project quick start
+## Install
 
 ```bash
-python -m pip install -e ".[dev]"
+python -m pip install figworks
 ```
+
+To work on FigWorks itself, see [Development](development.md).
 
 ## Full API
 
 | Symbol | Purpose |
 |--------|---------|
 | `Figure` | Top-level SVG figure and assembly API. |
-| `Panel` | A labelled, anchored rectangular region of a figure. |
+| `Panel` | A named, anchored rectangular region of a figure. |
 | `Anchor` | A named absolute point (panel corners, edges, center). |
 | `Theme` | Default styling (fonts, strokes, label sizes). |
+| `load_theme` | Load a built-in style or a `style.md` as a `Theme`. |
+| `FigureCollection` | Build a set of figures under one style. |
+| `compose` | Insert SVG content into Matplotlib axes. |
+| `CheckReport`, `CheckIssue` | The result of `Figure.check()` preflight. |
 | `layout_svgs` | Assemble multiple SVGs into a labelled grid. |
 | `display_svg` | Render an SVG / figure inline in a notebook. |

@@ -173,8 +173,8 @@ circuit.label("Capacitance", (50, 20), **theme.vecwire_label())
 Roles are `size`, `label`, `tick`, `title`, `legend`, and `panel_label`. Use
 `theme.length("line.frame", unit="mm")` for a token in `pt`, `px`, or `mm`, or
 `theme.px("line.frame")` for pixels. For VecWire, use the **same unit** for the
-circuit and its label settings; the new font setting requires the current
-VecWire checkout. Fragment labels retain their own rendered typography.
+circuit and its label settings; the label font needs VecWire 0.3 or newer.
+Fragment labels retain their own rendered typography.
 
 Plotly templates set fonts, Cartesian axes, legend, color cycle (when specified),
 and scatter line/marker sizes. Explicit plot settings override template values.
@@ -208,8 +208,8 @@ tex:
 Custom preambles are trusted TeX source. They take precedence over the built-in
 font setup, so keeping their font choices consistent with `font.family` is the
 author's responsibility. An unrecognized family without a preamble raises an
-error. Existing `vectex.render(...)` calls keep their existing defaults; theme
-settings are opt-in.
+error. Theme settings are opt-in: a `vectex.render(...)` call without them
+keeps VecTeX's own defaults.
 
 ### Preserve the final type size
 

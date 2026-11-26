@@ -59,7 +59,7 @@ fig.arrow(id="callout", start=("45mm", "58mm"), end=("70mm", "40mm"))
 
 ## Panel
 
-`Panel` is a rectangular, labelled region of the figure with its own anchors.
+`Panel` is a named rectangular region of the figure with its own anchors.
 
 ```python
 panel = fig.panel("main", x="10mm", y="10mm", w="80mm", h="60mm")

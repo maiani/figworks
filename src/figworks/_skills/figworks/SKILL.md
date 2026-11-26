@@ -9,9 +9,9 @@ Produce figures that can be regenerated from Python and edited as SVG. This
 workflow uses ordinary files, Python, and image inspection; it requires no
 particular agent, tool API, provider, or harness.
 
-This bundle targets FigWorks 0.10 APIs. Resolve `assets/` and `references/` paths
-relative to this file, even when the research project is elsewhere. Keep the
-folder together when copying it. A harness with skill discovery can load it as
+This bundle targets the FigWorks version it ships with. Resolve `assets/` and
+`references/` paths relative to this file, even when the research project is
+elsewhere. Keep the folder together when copying it. A harness with skill discovery can load it as
 usual; otherwise ask the agent to read this file directly. For example:
 
 > Read `path/to/figworks/SKILL.md`. Use the project's data and style to revise

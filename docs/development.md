@@ -49,15 +49,24 @@ The FigWorks source is split into focused modules under `src/figworks/`:
 | Module | Responsibility |
 |--------|----------------|
 | `core/document.py` | The canonical `lxml` SVG document, import, placeholders, fill. |
+| `core/element.py` | Low-level SVG helpers: parsing, sizing, fitting, ids. |
 | `core/selectors.py` | Minimal `#id`, `.class`, and tag selection. |
 | `core/units.py` | Physical unit parsing. |
+| `core/display.py` | Notebook and terminal display. |
 | `figure/figure.py` | The public `Figure` API. |
 | `figure/panel.py` | `Panel` regions and anchors. |
 | `figure/anchors.py` | `Anchor` points. |
+| `figure/grid.py` | Rectangles for `Figure.grid`. |
 | `figure/layout.py` | `layout_svgs` grid assembly. |
-| `matplotlib.py` | Matplotlib ⇄ SVG bridge (export, import, insert). |
-| `_export.py` | Internal PDF and PNG export helpers. |
 | `elements/` | Native shape, text, and arrow factories. |
+| `style.py` | `style.md` themes and their settings for each producer. |
+| `preflight.py` | `Figure.check()` publication preflight. |
+| `fonts.py` | The font check that export and preflight run. |
+| `collection.py` | `FigureCollection`, a figure set under one style. |
+| `matplotlib.py` | Matplotlib ⇄ SVG bridge (export, import, insert). |
+| `plotly.py` | Optional Plotly static SVG export. |
+| `skill.py` | Installs the bundled authoring skill. |
+| `_export.py` | Internal PDF and PNG export helpers. |
 
 ## Documentation
 

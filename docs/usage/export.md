@@ -42,9 +42,9 @@ from figworks.matplotlib import theme_rc
 plt.rcParams.update(theme_rc())  # also sets the theme's base font size
 ```
 
-Apply it globally rather than in an `rc_context` around the plotting code:
-Matplotlib chooses math fonts when it draws the figure, which for FigWorks is
-when the plot is placed. VecTeX equations are glyph outlines and need no font.
+Apply it globally, or keep `panel.add` inside the `rc_context` with the plotting
+code: Matplotlib chooses math fonts when it draws the figure, which for
+FigWorks is when the plot is placed. VecTeX equations are glyph outlines and need no font.
 VecView's `text` defaults to DejaVu Sans; pass `font_family` to match.
 
 TeX Gyre Heros is a free Helvetica clone. It ships with TeX Live, and on Debian

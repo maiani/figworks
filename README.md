@@ -244,8 +244,9 @@ with open("figure.svg", "w", encoding="utf-8") as output:
 
 ## What it does
 
-The root package exports `Figure`, `Panel`, `Anchor`, `Theme`, `compose`,
-`layout_svgs`, `display_svg`, and `FigureCollection`. With them you can:
+The root package exports `Figure`, `Panel`, `Anchor`, `Theme`, `load_theme`,
+`compose`, `layout_svgs`, `display_svg`, `FigureCollection`, and the preflight
+report types `CheckReport` and `CheckIssue`. With them you can:
 
 - create an SVG canvas with physical dimensions and a style: `"paper"`,
   `"presentation"`, the journal styles `"nature"`, `"aps"`, and `"ieee"`, or
@@ -365,8 +366,8 @@ Nature, Physical Review, and IEEE. See [Styles](https://github.com/maiani/figwor
 
 ### One typography across the suite
 
-In the development checkout, a loaded theme supplies ordinary keyword arguments
-for each producer, with the correct physical units:
+A loaded theme supplies ordinary keyword arguments for each producer, with the
+correct physical units:
 
 ```python
 theme = load_theme("aps")
@@ -379,8 +380,8 @@ circuit.label("C", (40, 20), **theme.vecwire_label())
 ```
 
 Use `fit="none"` to retain the source's physical type size; fitting a whole
-source to a smaller panel also shrinks its labels and strokes. The helper for
-VecWire labels requires its current checkout with `font_family` support.
+source to a smaller panel also shrinks its labels and strokes. The VecWire
+label helper needs VecWire 0.3 or newer.
 See the [style guide](https://github.com/maiani/figworks/blob/v0.11.0/docs/usage/styles.md) and
 `examples/transmon_figure.py` for a complete mixed-source figure.
 

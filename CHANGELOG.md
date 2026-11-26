@@ -45,6 +45,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   not be read.
 - `Figure.fill` on a FigWorks polyline fits the content to its points instead
   of placing it unscaled at the origin.
+- The docs match the code again: the `Figure.polyline`/`path` examples, the
+  units table for each `fit`, the preflight checks table, and install
+  instructions, now from PyPI.
+- The bundled authoring skill no longer names an outdated FigWorks version.
 
 ## [0.11.0] - 2026-11-09
 

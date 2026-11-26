@@ -31,7 +31,7 @@ The content is scaled to fit inside the placeholder's bounding box while
 preserving aspect ratio by default. Pass `preserve_aspect_ratio=False` to
 stretch it to fill the box.
 
-By default, filling an element removes the placeholder outline. The returned
+Filling replaces the placeholder, its outline and label included. The returned
 element is the wrapping `<g>` that holds the imported content.
 
 ## Under the hood

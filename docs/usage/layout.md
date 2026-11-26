@@ -62,7 +62,7 @@ three Matplotlib panels.
 ## Equal cells from SVG sources
 
 Assemble many SVG panels into a single labelled figure with
-:func:`figworks.layout_svgs`.
+`figworks.layout_svgs`.
 
 ### Basic usage
 
@@ -77,7 +77,7 @@ fig = layout_svgs(
 )
 ```
 
-The returned object is a fully-populated :class:`figworks.Figure`, ready to be
+The returned object is a fully populated `figworks.Figure`, ready to be
 saved or further annotated.
 
 ```python
@@ -98,7 +98,8 @@ inferred to be as square as possible.
 | `shape` | Optional `(nrows, ncols)`; must match the number of SVGs. |
 | `cell` | `(width, height)` of each cell in points (default `(200.0, 140.0)`). |
 | `gap` | Spacing between cells in points (default `20.0`). |
-| `fontsize` | Label font size (default `"10pt"`). |
+| `fontsize` | Label font size (default: the theme's `font.label`). |
+| `theme` | The style the labels and outlines take (default `"paper"`). |
 
 ### Example
 

@@ -155,6 +155,17 @@ def _length(value: str) -> float:
 _SCRIPT = 0.7 * (1 - 1e-6)
 
 
+def _below(value: float, threshold: float) -> bool:
+    """Strictly below ``threshold``, ignoring the rounding of written SVG scales."""
+    return value < threshold and not math.isclose(value, threshold, rel_tol=1e-5)
+
+
+def _pt(value: float, threshold: float) -> str:
+    """``value`` to three figures, or more where three would round it to ``threshold``."""
+    text = f"{value:.3g}"
+    return f"{value:.6g}" if float(text) >= threshold else text
+
+
 def _script_base(node: etree._Element, inherited: dict[str, str]) -> float:
     """The largest run in a ``<tspan>``'s own ``<text>``, in px; 0 for anything else."""
     parent = node.getparent()
@@ -364,6 +375,61 @@ def check_document(
             node.get(k) or props.get(k) for k in ("clip-path", "mask", "filter")
         )
         visible = props.get("visibility", node.get("visibility")) not in {"hidden", "collapse"}
+        if visible and matrix is not None and not clipping:
+            if node.get("data-figworks-source-box"):
+                try:
+                    x, y, w, h = map(float, node.get("data-figworks-source-box", "").split())
+                    ax, ay, aw, ah = map(float, node.get("data-figworks-allocation", "").split())
+                    if not all(map(math.isfinite, (x, y, w, h, ax, ay, aw, ah))):
+                        raise ValueError("nonfinite placement metadata")
+                    if min(w, h, aw, ah) <= 0:
+                        raise ValueError("nonpositive placement dimensions")
+                    # The allocation stays in parent coordinates when the source is edited.
+                    a, b, c, d, e, f = _matrix(node.get("transform", ""))
+                    corners = [
+                        (a * u + c * v + e, b * u + d * v + f)
+                        for u, v in ((x, y), (x + w, y), (x, y + h), (x + w, y + h))
+                    ]
+                    excess = (
+                        max(max(ax - u, ay - v, u - ax - aw, v - ay - ah) for u, v in corners)
+                        * _scales(parent if parent is not None else _IDENTITY)[1]
+                        * 25.4
+                        / 96
+                    )
+                    _, high = _scales(matrix)
+                    if excess > 0.01:  # mm; below this is rounding in the written transform
+                        panel = node.get("data-figworks-panel")
+                        target_box = f"panel {panel!r}" if panel else "its placement box"
+                        issue(
+                            "warning",
+                            "outside-panel",
+                            f"Natural-size source extends up to {excess:.3g} mm beyond "
+                            f"{target_box}. Enlarge the box, or scale the source into it "
+                            "with fit='content' (fit='axes' for a Panel.subplots() plot).",
+                            node,
+                        )
+                    proxy = etree.Element("rect", x=str(x), y=str(y), width=str(w), height=str(h))
+                    bounds_check(proxy, matrix, {}, high, owner=node)
+                except ValueError:
+                    unchecked.add("Invalid natural-size placement metadata.")
+            if tag == "text" and node.text and node.text.strip():
+                try:
+                    x = _length(node.get("x", "0")) + _length(node.get("dx", "0"))
+                    y = _length(node.get("y", "0")) + _length(node.get("dy", "0"))
+                    a, b, c, d, e, f = matrix
+                    u, v = a * x + c * y + e, b * x + d * y + f
+                    tolerance = max(1, width, height) * 1e-5
+                    if not (-tolerance <= u <= width + tolerance) or not (
+                        -tolerance <= v <= height + tolerance
+                    ):
+                        issue(
+                            "warning",
+                            "outside-page",
+                            "Text anchor lies outside the page, so the text may be cut off.",
+                            node,
+                        )
+                except ValueError:
+                    unchecked.add("Text anchors with relative or multiple coordinates.")
         if visible and tag in _SHAPES | {"text", "tspan", "textPath"}:
             if matrix is not None:
                 low, high = _scales(matrix)
@@ -373,7 +439,8 @@ def check_document(
                     ):
                         size = _length(props.get("font-size", "16")) * low * 72 / 96
                         base = _script_base(node, inherited) * low * 72 / 96
-                        if size < min_font_pt and base >= min_font_pt and size >= base * _SCRIPT:
+                        below = _below(size, min_font_pt)
+                        if below and not _below(base, min_font_pt) and size >= base * _SCRIPT:
                             issue(
                                 "info",
                                 "small-script",
@@ -381,12 +448,12 @@ def check_document(
                                 f"its {base:.3g} pt label (threshold {min_font_pt:g} pt).",
                                 node,
                             )
-                        elif size < min_font_pt:
+                        elif below:
                             issue(
                                 "warning",
                                 "small-text",
-                                f"Text is as small as {size:.3g} pt after placement "
-                                f"(threshold {min_font_pt:g} pt).",
+                                f"Text is as small as {_pt(size, min_font_pt)} pt after "
+                                f"placement (threshold {min_font_pt:g} pt).",
                                 node,
                             )
                     if tag in _SHAPES and props.get("stroke", "none") != "none":
@@ -394,12 +461,12 @@ def check_document(
                             unchecked.add("Stroke measurements with vector-effect.")
                         else:
                             stroke = _length(props.get("stroke-width", "1")) * low * 72 / 96
-                            if 0 < stroke < min_stroke_pt:
+                            if 0 < stroke and _below(stroke, min_stroke_pt):
                                 issue(
                                     "warning",
                                     "thin-stroke",
-                                    f"Stroke can be {stroke:.3g} pt after placement "
-                                    f"(threshold {min_stroke_pt:g} pt).",
+                                    f"Stroke can be {_pt(stroke, min_stroke_pt)} pt after "
+                                    f"placement (threshold {min_stroke_pt:g} pt).",
                                     node,
                                 )
                 except ValueError:
@@ -448,7 +515,7 @@ def check_document(
         try:
             header, payload = source.split(",", 1)
             data = (
-                base64.b64decode(payload, validate=True)
+                base64.b64decode(re.sub(r"[ \t\r\n]", "", payload), validate=True)
                 if ";base64" in header
                 else unquote_to_bytes(payload)
             )
@@ -481,17 +548,28 @@ def check_document(
                     f"(threshold {min_raster_dpi:g} dpi).",
                     node,
                 )
-        except (ValueError, OSError, UnidentifiedImageError, Image.DecompressionBombError):
+        except (ValueError, OSError, UnidentifiedImageError, Image.DecompressionBombError) as exc:
+            reason = (
+                "unsupported or corrupt raster data"
+                if isinstance(exc, UnidentifiedImageError)
+                else str(exc)
+            )
             issue(
                 "warning",
                 "image-unreadable",
-                "Could not inspect embedded image dimensions; image was not rendered.",
+                f"Could not inspect embedded raster dimensions ({type(exc).__name__}: {reason}). "
+                "Check the image data URI and dimensions or re-export the source. "
+                "Preflight does not render images; this is not an export failure.",
                 node,
             )
             unchecked.add("Resolution of unreadable embedded images.")
 
     def bounds_check(
-        node: etree._Element, matrix: Matrix, props: dict[str, str], high: float
+        node: etree._Element,
+        matrix: Matrix,
+        props: dict[str, str],
+        high: float,
+        owner: etree._Element | None = None,
     ) -> None:
         def length(key: str, default: str = "0") -> float:
             return _length(node.get(key, default))
@@ -537,7 +615,7 @@ def check_document(
                     "outside-page",
                     "Conservative geometry/stroke bounds extend outside the page; "
                     "inspect clipping and visibility.",
-                    node,
+                    node if owner is None else owner,
                 )
             if any(
                 node.get(k) or props.get(k) for k in ("marker-start", "marker-mid", "marker-end")

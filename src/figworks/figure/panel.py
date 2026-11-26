@@ -85,7 +85,7 @@ class Panel:
         See :meth:`Figure.add` for ``fit`` and ``align``; ``fit="none"`` keeps
         the source's own physical size.
         """
-        return self.figure.add(
+        node = self.figure.add(
             source,
             x=self.x,
             y=self.y,
@@ -96,6 +96,10 @@ class Panel:
             fit=fit,
             align=align,
         )
+
+        if fit == "none":
+            node.set("data-figworks-panel", self.id)
+        return node
 
     def subplots(self, nrows: int = 1, ncols: int = 1, **kwargs: Any) -> tuple[MplFigure, Any]:
         """A Matplotlib figure whose axes frame is exactly this panel.

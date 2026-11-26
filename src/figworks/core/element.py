@@ -291,7 +291,10 @@ def _definition_has_context(
 
 def svg_intrinsic_size(svg_string: str) -> tuple[float, float, float, float]:
     """Return (width, height, min_x, min_y) of an SVG string."""
-    root = parse_svg(svg_string)
+    return _intrinsic_size(parse_svg(svg_string))
+
+
+def _intrinsic_size(root: etree._Element) -> tuple[float, float, float, float]:
     if local_name(root) != "svg":
         raise ValueError("Expected an SVG document with an <svg> root")
     view_box = root.get("viewBox")
@@ -317,12 +320,20 @@ def svg_physical_size(svg_string: str) -> tuple[float, float]:
     Taken from the root's ``width``/``height`` with their units, falling back to
     the viewBox extents when either is missing.
     """
+    return svg_geometry(svg_string)[1]
+
+
+def svg_geometry(
+    svg_string: str,
+) -> tuple[tuple[float, float, float, float], tuple[float, float]]:
+    """Read the source viewport and physical dimensions from one parsed root."""
     from figworks.core.units import to_px
 
     root = parse_svg(svg_string)
-    view_w, view_h, _, _ = svg_intrinsic_size(svg_string)
+    intrinsic = _intrinsic_size(root)
+    view_w, view_h, _, _ = intrinsic
     width, height = root.get("width"), root.get("height")
-    return (
+    return intrinsic, (
         to_px(width) if width is not None else view_w,
         to_px(height) if height is not None else view_h,
     )
@@ -405,7 +416,11 @@ def fit_transform(
 
 
 def natural_transform(
-    box: tuple[float, float, float, float], svg_string: str, *, align: str = "center"
+    box: tuple[float, float, float, float],
+    intrinsic: tuple[float, float, float, float],
+    physical: tuple[float, float],
+    *,
+    align: str = "center",
 ) -> str:
     """Place content at the physical size its document declares, aligned in ``box``.
 
@@ -413,8 +428,8 @@ def natural_transform(
     than the box overhangs it.
     """
     x, y, width, height = box
-    view_w, view_h, min_x, min_y = svg_intrinsic_size(svg_string)
-    own_w, own_h = svg_physical_size(svg_string)
+    view_w, view_h, min_x, min_y = intrinsic
+    own_w, own_h = physical
     if not (view_w and view_h and own_w and own_h):
         raise ValueError("content has no intrinsic size to place at")
     fx, fy = align_fractions(align)

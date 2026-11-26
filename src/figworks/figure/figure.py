@@ -343,12 +343,19 @@ class Figure:
 
         ``fit="none"`` scales nothing: the source keeps the physical size its
         document declares, so an 8 pt label prints at 8 pt, and overhangs the
-        box if it is larger.  ``align`` (``"center"``, ``"north"``,
+        box if it is larger.  A Matplotlib figure is cropped to its content, as
+        for ``fit="content"``; pass ``mpl_to_svg(fig, bbox_inches=None)`` to keep
+        its whole canvas.  ``align`` (``"center"``, ``"north"``,
         ``"northwest"``, …) puts that point of the content on the same point of
         the box; with the other fits it places content in the room a kept
         aspect ratio leaves over.
         """
-        from figworks.core.element import fit_transform, natural_transform, resolve_svg_source
+        from figworks.core.element import (
+            fit_transform,
+            natural_transform,
+            resolve_svg_source,
+            svg_geometry,
+        )
 
         if fit == "axes":
             from matplotlib.figure import Figure as MplFigure
@@ -369,8 +376,14 @@ class Figure:
         if fit == "none":
             svg = resolve_svg_source(source)
             box = (to_px(x), to_px(y), to_px(w), to_px(h))
-            transform = natural_transform(box, svg, align=align)
-            return self.document.import_svg(svg, id=id, transform=transform)
+            intrinsic, physical = svg_geometry(svg)
+            transform = natural_transform(box, intrinsic, physical, align=align)
+            node = self.document.import_svg(svg, id=id, transform=transform)
+            # Preflight compares the source's viewport with the box it was given.
+            vw, vh, vx, vy = intrinsic
+            node.set("data-figworks-source-box", f"{vx:g} {vy:g} {vw:g} {vh:g}")
+            node.set("data-figworks-allocation", " ".join(f"{value:g}" for value in box))
+            return node
         if fit != "content":
             raise ValueError(f"fit must be 'content', 'axes', or 'none', got {fit!r}")
         return self.document.place(

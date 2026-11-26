@@ -10,6 +10,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Python 3.15 is supported and tested in CI, beside 3.12 to 3.14.
+- Preflight checks layout. `outside-panel` warns when a `fit="none"` source
+  extends beyond the panel or box it was placed in, and by how many
+  millimetres, even after its transform has been edited. `outside-page` now
+  also covers such sources and text anchors, offsets and transforms included,
+  so a panel letter pushed off the canvas is caught.
+
+### Changed
+
+- A `fit="none"` placement records the box it was given, for preflight, in
+  `data-figworks-allocation` and `data-figworks-source-box` attributes, and
+  through `Panel.add` its panel in `data-figworks-panel`.
+
+### Fixed
+
+- Text and strokes exactly at a preflight threshold no longer warn because a
+  placement scale was written rounded; this removed several hundred false
+  warnings from the gallery. A script beside such a label is a `small-script`
+  note, as intended.
+- Preflight reads the embedded images Matplotlib writes, whose base64 data is
+  wrapped with whitespace, and `image-unreadable` now says why an image could
+  not be read.
 
 ## [0.11.0] - 2026-11-09
 

@@ -132,3 +132,35 @@ result = insert(
 
 The returned string is the assembled SVG with each placeholder replaced by its
 vector content, scaled and positioned to fit the original placeholder box.
+
+## Common layout pitfalls
+
+`panel.subplots()` makes the **axes frame** the size of the panel, not the
+whole exported plot: tick labels, titles, and colorbars hang outside it and
+need room around the panel. Place such a plot with `panel.add(plot, fit="axes")`.
+`subplots_adjust` or an added colorbar changes the frame, and `fit="axes"` then
+fits the new union of axes, rescaling the text with it.
+
+For a predictable colorbar, give it its own axes:
+
+```python
+plot, (ax, cax) = panel.subplots(1, 2, gridspec_kw={"width_ratios": [20, 1], "wspace": 0.25})
+im = ax.imshow(data, aspect="auto")
+plot.colorbar(im, cax=cax)
+panel.add(plot, fit="axes")
+```
+
+`fit="none"` places the tightly cropped export, labels and colorbar included,
+at its printed size, so it overhangs a panel the size of its axes. Preflight
+reports that overhang as `outside-panel`, but not collisions with neighbouring
+content. To keep a figure's whole canvas instead, authored margins and
+`add_axes` positions included, export it yourself:
+
+```python
+panel.add(mpl_to_svg(plot, bbox_inches=None), fit="none")
+```
+
+A cubic `ax.set_box_aspect((1, 1, 1))` leaves unused space in a wide panel;
+give a 3D plot the proportions of its panel, such as `(2, 1, 1)`. Matplotlib
+clips artists at the axes box before FigWorks sees the SVG, and preflight
+cannot check clipped content, so inspect the render.

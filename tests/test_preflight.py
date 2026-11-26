@@ -260,6 +260,16 @@ def test_a_sub_or_superscript_of_a_large_enough_label_is_a_note():
     assert codes(report).count("small-text") == 1
 
 
+def test_script_of_a_label_rounded_to_the_threshold_is_a_note():
+    # A log-axis tick, 10 with a 0.7 exponent, whose 6 pt base a placement
+    # scale has rounded a hair below the threshold.
+    run = '<tspan style="font-size: {}px">{}</tspan>'
+    body = run.format(8, "10") + run.format(0.7 * 8, "1")
+    fig = figure(f'<text y="20" transform="scale(0.999999)">{body}</text>', "100mm", "50mm")
+    report = fig.check(min_font_pt=6, resolve_fonts=fonts)
+    assert codes(report) == ["small-script"]
+
+
 def test_small_text_beside_small_text_is_still_a_warning():
     run = '<tspan style="font-size: {}px">{}</tspan>'
     body = run.format(5.5 * 4 / 3, "a") + run.format(0.7 * 5.5 * 4 / 3, "b")
@@ -304,3 +314,154 @@ def test_unreadable_font_shorthand_is_an_error_and_its_size_unchecked():
     report = figure('<text style="font: caption">a</text>').check(resolve_fonts=fonts)
     assert "font" in codes(report)
     assert any("shorthand" in item for item in report.unchecked)
+
+
+@pytest.mark.parametrize("target", ["svg", "pdf", "png"])
+def test_matplotlib_imshow_headers_and_natural_size_overflow(target):
+    import matplotlib.pyplot as plt
+
+    fig = Figure("100mm", "60mm", theme="aps")
+    panel = fig.panel("map", "1mm", "3.5mm", "40mm", "40mm")
+    plot, ax = panel.subplots()
+    try:
+        # Deliberately overhang the 40 mm allocation with a 60 mm canvas.
+        plot.set_size_inches(60 / 25.4, 60 / 25.4)
+        plot.subplots_adjust(left=0.17, right=0.86)
+        im = ax.imshow([[0, 1], [1, 0]], aspect="equal")
+        plot.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+        panel.add(plot, id="heatmap", fit="none")
+        fig.label("a", panel.nw, id="letter")
+        before = fig.document.to_string()
+        report = fig.check(target=target, resolve_fonts=fonts, min_raster_dpi=10000)
+        assert "image-unreadable" not in codes(report)
+        assert "low-resolution" in codes(report)
+        overflow = next(i for i in report.issues if i.code == "outside-panel")
+        assert "map" in overflow.message
+        assert overflow.element_id == "heatmap"
+        assert any(i.code == "outside-page" and i.element_id == "letter" for i in report.issues)
+        assert any(i.code == "outside-page" and i.element_id == "heatmap" for i in report.issues)
+        assert fig.document.to_string() == before
+        assert report == fig.check(target=target, resolve_fonts=fonts, min_raster_dpi=10000)
+    finally:
+        plt.close(plot)
+
+
+def test_natural_viewport_check_fits_transforms_and_deletion():
+    fig = Figure(100, 100)
+    source = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 20 40 40"/>'
+    panel = fig.panel("p", 30, 30, 40, 40)
+    node = panel.add(source, fit="none", id="source")
+    assert not fig.check(resolve_fonts=fonts).issues
+    node.set("transform", "translate(-100 -100)")
+    assert "outside-page" in codes(fig.check(resolve_fonts=fonts))
+    fig.document.root.remove(node)
+    assert not fig.check(resolve_fonts=fonts).issues
+
+
+@pytest.mark.parametrize("scale, warns", [(1, False), (0.999999, False), (0.99, True)])
+def test_small_text_threshold_tolerates_svg_rounding(scale, warns):
+    fig = figure(f'<text x="10" y="20" font-size="6pt" transform="scale({scale})">x</text>')
+    report = fig.check(resolve_fonts=fonts)
+    assert ("small-text" in codes(report)) is warns
+    if warns:
+        message = next(i.message for i in report.issues if i.code == "small-text")
+        assert "5.94 pt" in message and "threshold 6 pt" in message
+
+
+def test_bad_embedded_image_explains_inspection_failure():
+    fig = figure('<image width="10" height="10" href="data:image/png;base64,!!!"/>')
+    report = fig.check(resolve_fonts=fonts)
+    warning = next(i for i in report.issues if i.code == "image-unreadable")
+    assert "Error:" in warning.message
+    assert "re-export" in warning.message
+    assert "not an export failure" in warning.message
+
+
+def test_3d_clipped_geometry_remains_explicitly_unchecked():
+    import matplotlib.pyplot as plt
+
+    fig = Figure(300, 200)
+    panel = fig.panel("p", 30, 30, 180, 120)
+    plot, ax = panel.subplots(subplot_kw={"projection": "3d"})
+    try:
+        ax.plot([-10, 10], [0, 0], [0, 0])
+        ax.set_xlim(-1, 1)
+        panel.add(plot, fit="axes")
+        assert any("clipped" in item for item in fig.check(resolve_fonts=fonts).unchecked)
+    finally:
+        plt.close(plot)
+
+
+def test_unidentified_raster_warning_is_repeatable():
+    fig = figure('<image width="10" height="10" href="data:image/png;base64,YWJjZA=="/>')
+    report = fig.check(resolve_fonts=fonts)
+    assert report == fig.check(resolve_fonts=fonts)
+    assert "unsupported or corrupt" in next(
+        i.message for i in report.issues if i.code == "image-unreadable"
+    )
+
+
+@pytest.mark.parametrize("axis", ["x", "y"])
+@pytest.mark.parametrize("coordinate, offset, warns", [(10, -30, True), (-10, 30, False)])
+def test_text_anchor_includes_displacement_before_transform(axis, coordinate, offset, warns):
+    fig = figure(
+        f'<text {axis}="{coordinate}" d{axis}="{offset}" '
+        'transform="translate(5 5) scale(2)">x</text>'
+    )
+    assert ("outside-page" in codes(fig.check(resolve_fonts=fonts))) is warns
+
+
+def test_text_coordinate_lists_are_explicitly_unchecked():
+    fig = figure('<text x="10" y="20" dx="-30 5">xy</text>')
+    report = fig.check(resolve_fonts=fonts)
+    assert "outside-page" not in codes(report)
+    assert any("multiple coordinates" in value for value in report.unchecked)
+
+
+def test_empty_text_container_does_not_report_its_unused_anchor():
+    fig = figure('<text x="-10"><tspan x="30" y="30">inside</tspan></text>')
+    assert "outside-page" not in codes(fig.check(resolve_fonts=fonts))
+
+
+@pytest.mark.parametrize(
+    "transform", ["translate(150 30)", "translate(30 30) scale(2)", "translate(30 30) rotate(45)"]
+)
+def test_panel_containment_tracks_edited_source_transform(transform):
+    fig = Figure(300, 200)
+    panel = fig.panel("p", 30, 30, 20, 20)
+    source = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"/>'
+    node = panel.add(source, fit="none", id="source")
+    assert "outside-panel" not in codes(fig.check(resolve_fonts=fonts))
+    node.set("transform", transform)
+    report = fig.check(resolve_fonts=fonts)
+    assert "outside-panel" in codes(report)
+    assert "outside-page" not in codes(report)
+    warning = next(i for i in report.issues if i.code == "outside-panel")
+    assert warning.element_id == "source"
+    assert "beyond panel 'p'" in warning.message
+
+
+def test_panel_allocation_and_source_share_parent_coordinates():
+    fig = Figure(300, 200)
+    panel = fig.panel("p", 30, 30, 20, 20)
+    node = panel.add('<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 20 20 20"/>', fit="none")
+    parent = etree.SubElement(fig.document.root, "g", transform="translate(20 20) scale(2)")
+    parent.append(node)
+    assert "outside-panel" not in codes(fig.check(resolve_fonts=fonts))
+    node.set("transform", "translate(50 30) translate(-10 -20)")
+    warning = next(i for i in fig.check(resolve_fonts=fonts).issues if i.code == "outside-panel")
+    assert "10.6 mm" in warning.message
+
+
+@pytest.mark.parametrize("width,warns", [(0.25, False), (0.249999, False), (0.249, True)])
+def test_stroke_threshold_tolerates_only_svg_rounding(width, warns):
+    from matplotlib.figure import Figure as MplFigure
+
+    plot = MplFigure(figsize=(2, 2))
+    ax = plot.add_axes((0.1, 0.1, 0.8, 0.8))
+    ax.set_axis_off()
+    ax.plot([0, 1], [0, 1], linewidth=width)
+    figure = Figure("50.8mm", "50.8mm")
+    figure.add(plot, x=0, y=0, w="50.8mm", h="50.8mm", fit="none")
+    issues = figure.check(min_stroke_pt=0.25, resolve_fonts=fonts).issues
+    assert any(issue.code == "thin-stroke" for issue in issues) is warns

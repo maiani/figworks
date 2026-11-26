@@ -79,3 +79,23 @@ def test_an_unknown_alignment_is_refused() -> None:
     panel = figure.panel("p", x=0, y=0, w=10, h=10)
     with pytest.raises(ValueError, match="align must be one of"):
         panel.add(LABEL, fit="none", align="top-left")
+
+
+def test_natural_matplotlib_is_the_tight_export_unless_the_canvas_is_asked_for():
+    from matplotlib.figure import Figure as MplFigure
+
+    from figworks.core.element import svg_geometry
+    from figworks.matplotlib import mpl_to_svg
+
+    plot = MplFigure(figsize=(2, 2))
+    ax = plot.add_axes((0.25, 0.25, 0.5, 0.5))
+    ax.plot([0, 1], [0, 1])
+    figure = Figure("50.8mm", "50.8mm")
+    panel = figure.panel("p", 0, 0, "50.8mm", "50.8mm")
+    tight = panel.add(plot, id="tight", fit="none")
+    vw, vh, vx, vy = svg_geometry(mpl_to_svg(plot))[0]
+    assert tight.get("data-figworks-source-box") == f"{vx:g} {vy:g} {vw:g} {vh:g}"
+    # The whole 2 in canvas, authored margins included, fills the 50.8 mm panel.
+    canvas = panel.add(mpl_to_svg(plot, bbox_inches=None), id="canvas", fit="none")
+    assert canvas.get("data-figworks-source-box") == "0 0 144 144"
+    assert canvas.get("transform").startswith("translate(0 0)")

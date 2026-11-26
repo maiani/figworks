@@ -31,6 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   data line weight unless `stroke` or `stroke_width` is given, as arrows
   already were, and a polyline is unfilled unless `fill` is given. A line
   without a stroke used to be invisible.
+- A label Matplotlib's mathtext cannot typeset raises an error that says so,
+  and that mathtext is a subset of TeX, instead of showing only the math.
 - A misspelt `rcparams` key or Matplotlib style name in a `style.md` fails when
   the style loads, not when its settings are first applied.
 - A `fit="none"` placement records the box it was given, for preflight, in

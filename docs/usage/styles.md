@@ -101,6 +101,11 @@ outlines, so PDF and PNG show it exactly as Matplotlib drew it; see
 [Export](export.md#math-that-the-text-face-cannot-cover). Override any of these
 in `rcparams`, for example `mathtext.fallback: stixsans`.
 
+Mathtext is a subset of TeX, not TeX, so math that VecTeX renders can fail in
+a plot: `\boldsymbol` works, `\bm` from the `bm` package does not. FigWorks
+reports such a label as Matplotlib's mathtext failing; rewrite it, or switch
+the style to `math: latex`.
+
 ### LaTeX math
 
 `math: latex` has Matplotlib typeset all its text, words and math, with LaTeX

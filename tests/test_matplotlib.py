@@ -1,5 +1,6 @@
 import matplotlib
 import matplotlib.pyplot as plt
+import pytest
 from PIL import Image
 
 import figworks
@@ -105,3 +106,10 @@ def test_matplotlib_export_rasterizes_at_print_resolution():
     axes_inches = 2 * mpl_fig.subplotpars.right - 2 * mpl_fig.subplotpars.left
     assert widths[None] >= 0.95 * 300 * axes_inches
     assert widths[150] < widths[None]
+
+
+def test_math_mathtext_cannot_typeset_is_reported_as_matplotlibs():
+    mpl_fig = matplotlib.figure.Figure()
+    mpl_fig.text(0.5, 0.5, r"$\bm{x}$")
+    with pytest.raises(ValueError, match=r"mathtext[\s\S]*math: latex[\s\S]*\\bm"):
+        mpl_to_svg(mpl_fig)

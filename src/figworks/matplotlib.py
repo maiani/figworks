@@ -191,17 +191,29 @@ def mpl_to_svg(
     """
 
     import io
+    import re
 
     buffer = io.StringIO()
     with mpl_svg_context(math):
-        fig.savefig(
-            buffer,
-            format="svg",
-            transparent=transparent,
-            bbox_inches=bbox_inches,
-            dpi=dpi,
-            metadata=_export_metadata("svg"),
-        )
+        try:
+            fig.savefig(
+                buffer,
+                format="svg",
+                transparent=transparent,
+                bbox_inches=bbox_inches,
+                dpi=dpi,
+                metadata=_export_metadata("svg"),
+            )
+        except ValueError as exc:
+            if not re.search(r"Parse\w*Exception", str(exc)):
+                raise
+            # Matplotlib's message is the offending math alone; say whose math it is.
+            raise ValueError(
+                "Matplotlib's mathtext cannot typeset a label in this figure. Mathtext "
+                "is a subset of TeX, so math that VecTeX or LaTeX accepts can fail here "
+                "(write \\boldsymbol, not \\bm). Rewrite the label, or set `math: latex` "
+                f"in the style to typeset plots with LaTeX.{exc}"
+            ) from exc
     svg = buffer.getvalue()
     if id:
         root = parse_svg(svg)

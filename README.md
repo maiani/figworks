@@ -103,6 +103,22 @@ FigWorks is on PyPI and needs Python 3.12 or newer:
 python -m pip install figworks
 ```
 
+With [uv](https://docs.astral.sh/uv/), add it to a project, or install it into
+the active environment:
+
+```bash
+uv add figworks
+uv pip install figworks
+```
+
+With [pixi](https://pixi.sh), take Python from conda-forge and FigWorks from
+PyPI, since it is not on conda-forge:
+
+```bash
+pixi add "python>=3.12"
+pixi add --pypi figworks
+```
+
 This pulls in Matplotlib, lxml, svg.py, CairoSVG, and VecTeX. Rendering
 equations with VecTeX also needs a TeX installation with `pdflatex` and
 `dvisvgm` on `PATH`, and MuPDF's `mutool` with a current Ghostscript
@@ -110,7 +126,7 @@ equations with VecTeX also needs a TeX installation with `pdflatex` and
 and [VecWire](https://github.com/maiani/vecwire) are optional, both on PyPI:
 
 ```bash
-python -m pip install "vecview>=0.4" "vecwire>=0.3"
+python -m pip install "vecview>=0.4" "vecwire>=0.3"  # or: uv add …, pixi add --pypi …
 ```
 
 Figures are set in TeX Gyre Heros by default, a free Helvetica clone that comes

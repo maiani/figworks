@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   attribute in both is an error.
 - `Figure.polyline` and `Figure.path` take their points and path data
   positionally, like the element factories.
+- The README and getting-started guide show how to install with uv and pixi.
 
 ### Changed
 

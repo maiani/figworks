@@ -10,6 +10,9 @@ source .venv/bin/activate
 python -m pip install figworks
 ```
 
+With uv, `uv add figworks`; with pixi, `pixi add "python>=3.12"` and then
+`pixi add --pypi figworks`, since FigWorks is on PyPI but not conda-forge.
+
 To work on FigWorks itself, see [Development](development.md).
 
 ## Quick start

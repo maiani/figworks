@@ -19,8 +19,6 @@ python examples/microring_resonator.py
 Recorded by `python examples/gallery.py`; findings are for review, not a certification.
 
 - `small-script`: 13
-- `small-text`: 33
-- `thin-stroke`: 23
 
 Not checked:
 

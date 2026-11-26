@@ -5,7 +5,7 @@
         <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
         <dc:creator>
           <cc:Agent>
-            <dc:title>FigWorks v0.11.0, https://github.com/maiani/figworks</dc:title>
+            <dc:title>FigWorks v0.12.0, https://github.com/maiani/figworks</dc:title>
           </cc:Agent>
         </dc:creator>
       </cc:Work>
@@ -201,7 +201,7 @@
   </g></g>
 </g>
   </g>
-  <g id="circuit" transform="translate(492.378 27.5846) scale(1.33333 1.33333)">
+  <g id="circuit" transform="translate(492.378 27.5846) scale(1.33333 1.33333)" data-figworks-source-box="0 0 126 104" data-figworks-allocation="491.339 22.6772 170.079 148.481" data-figworks-panel="circuit">
     <g>
   <metadata>
     <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#">
@@ -522,7 +522,7 @@
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>FigWorks v0.11.0 (Matplotlib v3.11.2), https://github.com/maiani/figworks</dc:title>
+      <dc:title>FigWorks v0.12.0 (Matplotlib v3.11.2), https://github.com/maiani/figworks</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -1239,7 +1239,7 @@
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>FigWorks v0.11.0 (Matplotlib v3.11.2), https://github.com/maiani/figworks</dc:title>
+      <dc:title>FigWorks v0.12.0 (Matplotlib v3.11.2), https://github.com/maiani/figworks</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -1761,7 +1761,7 @@
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>FigWorks v0.11.0 (Matplotlib v3.11.2), https://github.com/maiani/figworks</dc:title>
+      <dc:title>FigWorks v0.12.0 (Matplotlib v3.11.2), https://github.com/maiani/figworks</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>

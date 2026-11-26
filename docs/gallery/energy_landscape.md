@@ -19,7 +19,6 @@ python examples/energy_landscape.py
 Recorded by `python examples/gallery.py`; findings are for review, not a certification.
 
 - `small-script`: 22
-- `small-text`: 19
 
 Not checked:
 

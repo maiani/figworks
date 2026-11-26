@@ -19,7 +19,6 @@ python examples/exoplanet_transit.py
 Recorded by `python examples/gallery.py`; findings are for review, not a certification.
 
 - `small-script`: 20
-- `small-text`: 24
 
 Not checked:
 

@@ -19,7 +19,6 @@ python examples/hodgkin_huxley.py
 Recorded by `python examples/gallery.py`; findings are for review, not a certification.
 
 - `small-script`: 24
-- `small-text`: 45
 
 Not checked:
 

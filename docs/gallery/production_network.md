@@ -18,8 +18,7 @@ python examples/production_network.py
 
 Recorded by `python examples/gallery.py`; findings are for review, not a certification.
 
-- `small-script`: 11
-- `small-text`: 41
+- `small-script`: 15
 
 Not checked:
 

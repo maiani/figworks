@@ -19,7 +19,6 @@ python examples/climate_energy_balance.py
 Recorded by `python examples/gallery.py`; findings are for review, not a certification.
 
 - `small-script`: 15
-- `small-text`: 28
 
 Not checked:
 

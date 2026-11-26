@@ -19,8 +19,6 @@ python examples/optical_tweezers.py
 Recorded by `python examples/gallery.py`; findings are for review, not a certification.
 
 - `small-script`: 15
-- `small-text`: 57
-- `thin-stroke`: 64
 
 Not checked:
 

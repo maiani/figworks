@@ -5,14 +5,14 @@
         <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
         <dc:creator>
           <cc:Agent>
-            <dc:title>FigWorks v0.11.0, https://github.com/maiani/figworks</dc:title>
+            <dc:title>FigWorks v0.12.0, https://github.com/maiani/figworks</dc:title>
           </cc:Agent>
         </dc:creator>
       </cc:Work>
     </rdf:RDF>
   </metadata>
   <rect id="background" x="0" y="0" width="672.756" height="453.543" fill="#f6f1e3"/>
-  <g id="triode-drawing" transform="translate(33.0653 68.8524) scale(1 1) translate(133.4 222.6)">
+  <g id="triode-drawing" transform="translate(33.0653 68.8524) scale(1 1) translate(133.4 222.6)" data-figworks-source-box="-133.4 -222.6 242.5 304.5" data-figworks-allocation="15.1181 30.2362 278.394 381.732" data-figworks-panel="drawing">
     <g>
   <defs>
     <pattern id="hatch" patternUnits="userSpaceOnUse" patternTransform="rotate(45)" width="2.2" height="2.2">
@@ -2175,7 +2175,7 @@
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>FigWorks v0.11.0 (Matplotlib v3.11.2), https://github.com/maiani/figworks</dc:title>
+      <dc:title>FigWorks v0.12.0 (Matplotlib v3.11.2), https://github.com/maiani/figworks</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -2988,7 +2988,7 @@
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>FigWorks v0.11.0 (Matplotlib v3.11.2), https://github.com/maiani/figworks</dc:title>
+      <dc:title>FigWorks v0.12.0 (Matplotlib v3.11.2), https://github.com/maiani/figworks</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>

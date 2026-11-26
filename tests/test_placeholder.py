@@ -36,6 +36,16 @@ def test_fill_raises_for_missing_id():
         raise AssertionError("expected KeyError for missing id")
 
 
+def test_fill_fits_a_native_polyline_by_its_points():
+    fig = Figure(200, 200)
+    fig.polyline([(10, 10), (110, 10), (110, 60), (10, 60)], id="slot", stroke="black")
+    source = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 25">'
+        '<rect width="50" height="25"/></svg>'
+    )
+    assert fig.fill("slot", source).get("transform") == "translate(10 10) scale(2)"
+
+
 def test_figure_fill_accepts_mpl_figure():
     fig = Figure(width="200px", height="100px")
     fig.placeholder("p", x=0, y=0, w=100, h=80)

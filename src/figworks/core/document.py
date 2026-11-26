@@ -411,7 +411,7 @@ def extract_path_box(node: etree._Element) -> tuple[float, float, float, float]:
     xs: list[float] = []
     ys: list[float] = []
     a1, a2 = xs, ys
-    for token in d.split():
+    for token in d.replace(",", " ").split():  # polyline points are "x,y" pairs
         try:
             a1.append(float(token))
             a1, a2 = a2, a1

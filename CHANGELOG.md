@@ -43,6 +43,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Preflight reads the embedded images Matplotlib writes, whose base64 data is
   wrapped with whitespace, and `image-unreadable` now says why an image could
   not be read.
+- `Figure.fill` on a FigWorks polyline fits the content to its points instead
+  of placing it unscaled at the origin.
 
 ## [0.11.0] - 2026-11-09
 

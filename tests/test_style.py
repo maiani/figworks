@@ -86,6 +86,17 @@ def test_rcparams_are_applied_last(tmp_path: Path) -> None:
     assert rc["axes.grid"] is True
 
 
+@pytest.mark.parametrize(
+    "body, match",
+    [("rcparams:\n  axes.gird: true\n", "axes.gird"), ("matplotlib: gglpot\n", "gglpot")],
+)
+def test_misspelt_matplotlib_settings_fail_when_the_style_loads(
+    tmp_path: Path, body: str, match: str
+) -> None:
+    with pytest.raises(ValueError, match=match):
+        load_theme(write(tmp_path / "style.md", body))
+
+
 def test_named_matplotlib_styles_layer_under_the_tokens(tmp_path: Path) -> None:
     style = write(tmp_path / "style.md", "matplotlib: ggplot\n")
     rc = load_theme(style).rc()

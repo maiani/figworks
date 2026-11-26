@@ -570,7 +570,7 @@ def load_theme(source: str | Path | Theme = "paper") -> Theme:
     math = data.get("math", "mathtext")
     if math not in MATH_MODES:
         raise ValueError(f"math must be one of {', '.join(MATH_MODES)}, got {math!r}")
-    return Theme(
+    theme = Theme(
         name=path.stem if path.parent == STYLES_DIR else str(path),
         font=_section(Font, data, "font"),
         line=_section(Lines, data, "line"),
@@ -585,6 +585,8 @@ def load_theme(source: str | Path | Theme = "paper") -> Theme:
         tex=dict(tex),
         math=str(math),
     )
+    theme.rc()  # a misspelt Matplotlib setting or style fails here, not mid-build
+    return theme
 
 
 __all__ = [

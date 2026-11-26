@@ -86,8 +86,8 @@ defaults:
    line weights, marker size, ink for text, frames, and ticks, and the cycle;
 3. `rcparams`, the escape hatch for anything the tokens do not cover.
 
-A misspelt setting is reported when the style is loaded, not halfway through a
-build.
+A misspelt setting, `rcparams` key, or Matplotlib style name is reported when
+the style is loaded, not halfway through a build.
 
 ### Mathtext
 

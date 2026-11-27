@@ -77,3 +77,11 @@ contract is insufficient in a demonstrated workflow.
 FigWorks is not a plotting library, TeX compiler, SVG path editor, GUI, scene
 renderer, 3D projection layer, or declarative workflow engine. Those responsibilities belong to its
 inputs and backends.
+
+In particular, FigWorks does not project content into a plane a VecView scene
+reserves under a perspective camera. No affine transform maps content there, and
+projecting arbitrary SVG means re-rendering it: outlining strokes and text, which
+stops being editable, and reimplementing CSS. `fill_plane` refuses such a plane.
+A converter that did this was written and held back on 2026-11-27; revisit it only
+when a real figure needs a plot in a perspective plane that scene geometry cannot
+draw.

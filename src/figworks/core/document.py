@@ -238,12 +238,27 @@ class SVGDocument:
         For an ``vecview`` plane that means ``|u_edge| / |v_edge|`` equal to the
         content's ``width / height``.
 
+        A plane VecView reserves under a perspective camera carries a
+        ``data-vecview-plane`` mapping instead of a transform.  No affine
+        transform can place content in it, and FigWorks does not project
+        content itself, so such a target raises :class:`ValueError` before the
+        document changes.  Render that scene with a parallel camera to fill
+        the plane, or draw what belongs in it as scene geometry.
+
         Returns the wrapping group holding the imported content.
         """
         targets = self.select(f"#{id}")
         if len(targets) == 0:
             raise KeyError(f"No element with id {id!r} in document")
         target = targets.nodes[0]
+
+        if target.get("data-vecview-plane") is not None:
+            raise ValueError(
+                f"{id!r} is a plane reserved under a perspective camera; no affine "
+                "transform can fill it, and FigWorks does not project content. Render "
+                "the scene with a parallel camera to fill it, or draw its content as "
+                "scene geometry"
+            )
 
         width, height, min_x, min_y = svg_intrinsic_size(svg_string)
         if not width or not height:

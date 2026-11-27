@@ -13,7 +13,7 @@ cam = vecview.OrthographicCamera(azim_deg=35, elev_deg=24, scale=62)
 scene = vecview.Scene(cam, pad=8)
 
 slab = vecview.box_faces(center=(0, 0, -0.45), size=(11, 9, 0.9))
-scene.faces(10, cam.visible(slab), fill="#cfd6e0", stroke="#8b96a6", stroke_width=1.6)
+scene.faces(10, slab, cull=True, fill="#cfd6e0", stroke="#8b96a6", stroke_width=1.6)
 
 fig = figworks.Figure(width="170mm", height="80mm")
 geometry = fig.panel("geometry", x="8mm", y="8mm", w="72mm", h="64mm")
@@ -88,7 +88,8 @@ selectors reach through. When two placed scenes use the same id, see
 
 ## Choosing a projection
 
-VecView ships five, all parallel projections:
+VecView ships five parallel projections, which keep parallel edges parallel, and
+a perspective one, where distant objects look smaller:
 
 ```python
 vecview.OrthographicCamera(35, 24, 62)  # trimetric, the general case
@@ -96,7 +97,11 @@ vecview.OrthographicCamera.isometric(62)  # all axes equal
 vecview.OrthographicCamera.dimetric(62)  # 1:1:0.5, the drafting standard
 vecview.ObliqueCamera.cavalier(62)  # front face true, full depth
 vecview.ObliqueCamera.cabinet(62)  # front face true, half depth
+vecview.PerspectiveCamera(35, 24, 62, distance=40)  # eye 40 world units away
 ```
+
+`PerspectiveCamera` needs a VecView that has it. A perspective scene is placed
+like any other; only [planes](#placing-a-plot-in-the-scene) differ.
 
 A finished scene re-renders under any of them with `Scene.with_camera`, so a
 figure can carry the same geometry in two projections without building it twice:
@@ -130,8 +135,17 @@ fig.fill_plane("plot-plane", mpl_fig)
 
 The embedding is exact rather than approximate: a parallel projection is affine,
 so restricted to a plane it stays affine, which is precisely what an SVG `matrix`
-expresses. (A perspective camera would give a homography, which `matrix` cannot
-represent.)
+expresses.
+
+A perspective camera maps a plane through a homography instead, which no SVG
+transform can express. Content would have to be re-rendered as projected
+outlines, text included, so it would stop being editable. FigWorks does not do
+that: `fill_plane` raises `ValueError` for a plane reserved under a perspective
+camera, before changing the figure. Fill planes in scenes drawn with a parallel
+camera, or draw what lies in a perspective plane as scene geometry:
+`vecview.outlines.to_plane` lifts 2D shapes into any world plane, which every
+camera then draws exactly. The [Gaussian-beam gallery figure](../gallery/gaussian_beam.md)
+draws its intensity maps that way.
 
 Two things to get right:
 

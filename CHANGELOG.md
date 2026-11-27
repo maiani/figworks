@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   shared scale in colour bands lifted into the plane as scene geometry, beside
   the beam radius and the transverse profiles from the same paraxial model.
   It needs VecView's `PerspectiveCamera`.
+- A scene drawn with a VecView `PerspectiveCamera` composes like any other.
+  `fill_plane` refuses a plane reserved under one, before changing the
+  document: no affine transform places content there, and FigWorks does not
+  project content.
 
 ### Changed
 

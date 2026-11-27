@@ -316,3 +316,29 @@ class TestFillSlot:
             out = tmp_path / f"figure{suffix}"
             figure.save(out)
             assert out.stat().st_size > 0
+
+
+def test_a_perspective_scene_composes_but_its_plane_is_refused(tmp_path):
+    if not hasattr(vecview, "PerspectiveCamera"):
+        pytest.skip("needs a VecView with PerspectiveCamera")
+    camera = vecview.PerspectiveCamera(35, 35, 45, distance=8)
+    scene = vecview.Scene(camera)
+    scene.faces(0, vecview.box_faces((0, 0, -0.2), (4, 4, 0.4)), cull=True, fill="#cfd6e0")
+    scene.plane(1, (-2, -2, 0), (0, 4, 0), (4, 0, 0), id="plot")
+    figure = Figure(width="80mm", height="60mm")
+    figure.panel("a", x="5mm", y="5mm", w="70mm", h="50mm").add(scene, id="scene")
+    before = figure.to_svg_document()
+
+    # Content cannot lie in a perspective plane through an affine transform,
+    # and FigWorks does not project it, so the fill fails before any change.
+    with pytest.raises(ValueError, match="perspective camera"):
+        figure.fill_plane(
+            "plot",
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">'
+            '<circle cx="5" cy="5" r="4" fill="red"/></svg>',
+        )
+    assert figure.to_svg_document() == before
+    for extension in ("svg", "pdf", "png"):
+        path = tmp_path / f"perspective.{extension}"
+        figure.save(path)
+        assert path.stat().st_size > 0

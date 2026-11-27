@@ -40,7 +40,7 @@ changed by hand, and the figure rebuilds from source whenever you need it.
 
 <p align="center"><sub>Dirac electrons in graphene, styled for Physical Review; the action potential and shocks in a production network, styled for Nature; and a vacuum triode in a style of its own, a mid-century engineering handbook's. Figures from physics, neuroscience, economics, and electronics, each built by one self-contained script.</sub></p>
 
-<p align="center"><b><a href="https://github.com/maiani/figworks/blob/v0.12.0/docs/gallery/index.md">See all ten figures and their code in the gallery →</a></b></p>
+<p align="center"><b><a href="https://github.com/maiani/figworks/blob/v0.12.0/docs/gallery/index.md">See all eleven figures and their code in the gallery →</a></b></p>
 
 The graphene figure is two VecView scenes and two Matplotlib plots, labelled
 with VecTeX. The sources share nothing but a method, and FigWorks composes
@@ -490,13 +490,15 @@ PNG exports without a warning.
 
 The [gallery](https://github.com/maiani/figworks/blob/v0.12.0/docs/gallery/index.md) holds journal figures
 from across the sciences, each one self-contained script. They need VecView and
-TeX; the transmon also needs VecWire, the microring VecView 0.6 or later, and
-the triode VecView 0.5 or later and no TeX. Run from the repository root:
+TeX; the transmon also needs VecWire, the microring VecView 0.6 or later, the
+triode VecView 0.5 or later and no TeX, and the Gaussian beam a VecView with
+`PerspectiveCamera` and no TeX. Run from the repository root:
 
 ```bash
 python examples/transmon_figure.py      # superconducting qubits
 python examples/graphene_bands.py       # condensed matter
 python examples/microring_resonator.py  # photonics
+python examples/gaussian_beam.py        # optics
 python examples/optical_tweezers.py     # biophysics
 python examples/hodgkin_huxley.py       # neuroscience
 python examples/exoplanet_transit.py    # astrophysics

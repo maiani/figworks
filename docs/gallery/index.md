@@ -24,6 +24,12 @@ Data shown as measurements are simulated, with fixed seeds; each script says whi
 
     *Photonics.* A ring coupled to a bus waveguide, its comb of resonances, and how the coupling regime shapes each dip.
 
+-   **[A Gaussian beam in perspective](gaussian_beam.md)**
+
+    [![A Gaussian beam in perspective](../images/gallery-gaussian_beam.svg)](gaussian_beam.md)
+
+    *Optics.* A 780 nm beam focused to a 30 µm waist diffracts through three equal-sized cross-sections a Rayleigh range (3.62 mm) apart, beside its radius and its transverse intensity from the same paraxial model.
+
 -   **[Stretching DNA with optical tweezers](optical_tweezers.md)**
 
     [![Stretching DNA with optical tweezers](../images/gallery-optical_tweezers.svg)](optical_tweezers.md)

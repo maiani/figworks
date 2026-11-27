@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A Gaussian-beam gallery figure, the first drawn in perspective: the beam
+  passes through three cross-sections, each mapping its intensity on one
+  shared scale in colour bands lifted into the plane as scene geometry, beside
+  the beam radius and the transverse profiles from the same paraxial model.
+  It needs VecView's `PerspectiveCamera`.
+
 ### Changed
 
 - The microring gallery figure draws its circulation arrow with VecView 0.6's

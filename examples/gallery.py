@@ -10,9 +10,9 @@ Usage:
     python examples/gallery.py --only graphene_bands
     python examples/gallery.py --docs              # also refresh docs/gallery
 
-Every figure needs VecView, and all but the triode a TeX installation; the
-transmon also needs VecWire. A missing producer fails the build; nothing is
-skipped silently.
+Every figure needs VecView, and all but the Gaussian beam and the triode a TeX
+installation; the transmon also needs VecWire. A missing producer fails the
+build; nothing is skipped silently.
 """
 
 from __future__ import annotations
@@ -77,6 +77,19 @@ EXAMPLES = (
         "A VecView chip built from extruded outlines, with colours that carry "
         "from the device into the spectra.",
         "VecView 0.6 or later and TeX",
+    ),
+    Example(
+        "gaussian_beam",
+        "Optics",
+        "A Gaussian beam in perspective",
+        "A 780 nm beam focused to a 30 µm waist diffracts through three equal-sized "
+        "cross-sections a Rayleigh range (3.62 mm) apart, beside its radius and its "
+        "transverse intensity from the same paraxial model.",
+        "A VecView scene in perspective, its bench rails converging. Each intensity "
+        "map is scene geometry, colour bands lifted into its plane with "
+        "`outlines.to_plane`, so the beam passes visibly through it. The maps share "
+        "one intensity scale; transverse distances are expanded relative to axial ones.",
+        "a VecView with PerspectiveCamera; no TeX",
     ),
     Example(
         "optical_tweezers",

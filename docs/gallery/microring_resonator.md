@@ -6,7 +6,7 @@
 
 **What it shows of FigWorks.** A VecView chip built from extruded outlines, with colours that carry from the device into the spectra.
 
-**Requires** VecView and TeX.
+**Requires** VecView 0.6 or later and TeX.
 
 ```bash
 python examples/microring_resonator.py

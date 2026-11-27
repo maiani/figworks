@@ -24,8 +24,8 @@ simulated with fixed seeds, so every run is byte-identical.
 | `production_network.py` | Economics | sector map under a chip shock, bullwhip effect, Hulten's theorem, hub suppliers |
 | `vacuum_triode.py` | Electronics | cutaway of the electrode assembly, plate and mutual characteristics, in a vintage style |
 
-They need VecView and a TeX installation; the transmon also needs VecWire, and
-the triode needs VecView 0.5 or later and no TeX.
+They need VecView and a TeX installation; the transmon also needs VecWire, the
+microring VecView 0.6 or later, and the triode VecView 0.5 or later and no TeX.
 `gallery.py` builds them all, runs the publication preflight on each SVG, and
 writes `out/gallery-report.json`; `--docs` also refreshes the documentation
 gallery.

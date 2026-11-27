@@ -126,7 +126,7 @@ equations with VecTeX also needs a TeX installation with `pdflatex` and
 and [VecWire](https://github.com/maiani/vecwire) are optional, both on PyPI:
 
 ```bash
-python -m pip install "vecview>=0.4" "vecwire>=0.3"  # or: uv add …, pixi add --pypi …
+python -m pip install "vecview>=0.6" "vecwire>=0.3"  # or: uv add …, pixi add --pypi …
 ```
 
 Figures are set in TeX Gyre Heros by default, a free Helvetica clone that comes
@@ -490,8 +490,8 @@ PNG exports without a warning.
 
 The [gallery](https://github.com/maiani/figworks/blob/v0.12.0/docs/gallery/index.md) holds journal figures
 from across the sciences, each one self-contained script. They need VecView and
-TeX; the transmon also needs VecWire, and the triode needs VecView 0.5 or
-later and no TeX. Run from the repository root:
+TeX; the transmon also needs VecWire, the microring VecView 0.6 or later, and
+the triode VecView 0.5 or later and no TeX. Run from the repository root:
 
 ```bash
 python examples/transmon_figure.py      # superconducting qubits

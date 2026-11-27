@@ -156,10 +156,16 @@ def device_scene(labels: dict[str, vectex.VectexFragment]) -> vecview.Scene:
     )
     # Light coupled in at the bottom of the ring travels on in +x: counter-clockwise.
     flow = vecview.arc_shape((0, 0, 0), (1, 0, 0), (0, 1, 0), R - 1.0, 45, 135, n=24)
-    scene.polyline(16, flow, stroke=LIGHT, stroke_width=2.0, id="circulation")
-    head = dict(normal=UP, shaft_w=0.0, head_w=0.4, head_len=0.45, fill=LIGHT)
-    tangent = (-np.sin(np.radians(135)), np.cos(np.radians(135)), 0)
-    scene.arrow(16, flow[-1], tangent, 0.45, pivot="tip", id="circulation-head", **head)
+    scene.line_arrow(
+        16,
+        flow,
+        normal=UP,
+        head_w=0.4,
+        head_len=0.45,
+        stroke=LIGHT,
+        stroke_width=2.0,
+        id="circulation",
+    )
 
     # A callout from in front of the bus points g at the coupling gap.
     leader = [(0.0, BUS_Y + W / 2 + G / 2, H), (0.0, BUS_Y - 1.3, H)]

@@ -76,6 +76,7 @@ EXAMPLES = (
         "coupling regime shapes each dip.",
         "A VecView chip built from extruded outlines, with colours that carry "
         "from the device into the spectra.",
+        "VecView 0.6 or later and TeX",
     ),
     Example(
         "optical_tweezers",

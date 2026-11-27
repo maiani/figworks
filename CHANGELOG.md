@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The microring gallery figure draws its circulation arrow with VecView 0.6's
+  `line_arrow`, so the head sits on the end of the arc, as the script meant,
+  instead of past it, and the script no longer works out the tangent itself.
+  It now needs VecView 0.6 or later.
+
 ## [0.12.0] - 2026-11-26
 
 ### Added

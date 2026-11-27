@@ -35,7 +35,7 @@ uniformly, and centres it in the panel.
 VecView is available on PyPI:
 
 ```bash
-python -m pip install "vecview>=0.4"
+python -m pip install "vecview>=0.6"
 ```
 
 It is deliberately not a FigWorks dependency. FigWorks places any object exposing

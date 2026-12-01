@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Planned version: 0.13.0 (beta).
+
 ### Added
 
 - A Gaussian-beam gallery figure, the first drawn in perspective: the beam

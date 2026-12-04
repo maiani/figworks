@@ -10,7 +10,7 @@ build:
     build:
       html:
         - sed "s|^site_url = .*|site_url = \"$READTHEDOCS_CANONICAL_URL\"|" zensical.toml > zensical.rtd.toml
-        - zensical build --clean --config-file zensical.rtd.toml
+        - python -m zensical build --clean --config-file zensical.rtd.toml
         - mkdir -p "$READTHEDOCS_OUTPUT/html"
         - cp -a site/. "$READTHEDOCS_OUTPUT/html/"
         - sed "s|/maiani/figworks/main/|/maiani/figworks/$READTHEDOCS_GIT_COMMIT_HASH/|g" docs/llms.txt > "$READTHEDOCS_OUTPUT/html/llms.txt"

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator, Mapping
+from collections.abc import Generator, Mapping
 from contextlib import contextmanager
 from io import BytesIO
 from pathlib import Path
@@ -59,7 +59,7 @@ type MathText = Literal["auto", "text", "path"]
 
 
 @contextmanager
-def mpl_svg_context(math: MathText = "auto") -> Iterator[None]:
+def mpl_svg_context(math: MathText = "auto") -> Generator[None]:
     """Keep text as SVG text and ids deterministic while exporting Matplotlib figures.
 
     ``math`` decides how mathtext (``$...$``) is written:
@@ -111,7 +111,7 @@ def _math_renders_as_text(renderer: Any, args: tuple[Any, ...]) -> bool:
 
 
 @contextmanager
-def _outlined_math(math: MathText) -> Iterator[None]:
+def _outlined_math(math: MathText) -> Generator[None]:
     """Draw mathtext as glyph outlines where ``math`` asks for it, for this export only.
 
     Matplotlib reads ``svg.fonttype`` as it draws each text, so switching it to

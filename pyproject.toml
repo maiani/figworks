@@ -14,7 +14,7 @@ authors = [
 ]
 keywords = ["svg", "figures", "matplotlib", "scientific-visualization", "publication"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
@@ -36,6 +36,8 @@ dependencies = [
 ]
 
 [project.urls]
+Documentation = "https://github.com/maiani/figworks/blob/main/docs/index.md"
+Changelog = "https://github.com/maiani/figworks/blob/main/CHANGELOG.md"
 Source = "https://github.com/maiani/figworks"
 Issues = "https://github.com/maiani/figworks/issues"
 

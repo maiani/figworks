@@ -6,6 +6,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
+from figworks._cache import render_source
 from figworks._export import svg_to_pdf, svg_to_png
 from figworks.core.document import SVGDocument
 from figworks.core.element import svg_kwargs, svg_to_lxml, validate_ids
@@ -35,6 +36,8 @@ class Figure:
         height: str | int | float,
         theme: str | Path | Theme = "paper",
         background: str | None = None,
+        *,
+        cache_dir: str | Path | None = None,
     ) -> None:
         """A canvas of the given physical size, styled by ``theme``.
 
@@ -45,9 +48,13 @@ class Figure:
         ``background`` paints the page in that colour: a ``<rect
         id="background">`` under everything else, so SVG, PDF, and PNG agree.
         By default the page is transparent.
+
+        ``cache_dir`` reuses rendered SVGs across runs for sources that implement
+        ``svg_cache_key()``. Its default of None gives a clean build.
         """
         self.width = width
         self.height = height
+        self.cache_dir = Path(cache_dir) if cache_dir is not None else None
         self.theme = load_theme(theme)
         self.document = SVGDocument(width, height)
         # Inherited by every source that names no font of its own.
@@ -279,11 +286,9 @@ class Figure:
 
         Accepts a matplotlib figure, an SVG file path, or an SVG string.
         """
-        from figworks.core.element import resolve_svg_source
-
         return self.document.fill(
             id,
-            resolve_svg_source(source),
+            render_source(source, directory=self.cache_dir)[0],
             preserve_aspect_ratio=preserve_aspect_ratio,
         )
 
@@ -303,9 +308,7 @@ class Figure:
         The content is normalized onto the unit square, so shape the target
         rectangle to the content's aspect ratio to avoid stretching it.
         """
-        from figworks.core.element import resolve_svg_source
-
-        return self.document.fill_plane(id, resolve_svg_source(source))
+        return self.document.fill_plane(id, render_source(source, directory=self.cache_dir)[0])
 
     def fill_slot(self, id: str, source: Any) -> etree._Element:
         """Fill an anchor group by id with content kept at its own size.
@@ -329,9 +332,7 @@ class Figure:
         ``Scene.slot(..., content=)``; importing the scene keeps that content
         at its own size too, with no call here.
         """
-        from figworks.core.element import resolve_svg_source
-
-        return self.document.fill_slot(id, resolve_svg_source(source))
+        return self.document.fill_slot(id, render_source(source, directory=self.cache_dir)[0])
 
     def add(
         self,
@@ -347,6 +348,11 @@ class Figure:
         align: str = "center",
     ) -> etree._Element:
         """Place any supported SVG-producing source in a figure box.
+
+        A zero-argument builder may be passed in place of its result. With
+        ``cache_dir`` enabled, a hit can then skip construction as well as
+        rendering when the builder supplies a versioned ``svg_cache_key()``.
+        Ordinary builders run on every placement.
 
         ``fit="content"`` scales the source's drawn content to fit the box.  For
         a Matplotlib figure, ``fit="axes"`` fits its *axes frame* instead -- the
@@ -365,32 +371,21 @@ class Figure:
         the box; with the other fits it places content in the room a kept
         aspect ratio leaves over.
         """
-        from figworks.core.element import (
-            fit_transform,
-            natural_transform,
-            resolve_svg_source,
-            svg_geometry,
-        )
+        from figworks.core.element import fit_transform, natural_transform, svg_geometry
 
-        if fit == "axes":
-            from matplotlib.figure import Figure as MplFigure
-
-            from figworks.matplotlib import axes_frame, mpl_to_svg
-
-            if not isinstance(source, MplFigure):
-                raise ValueError("fit='axes' needs a Matplotlib figure")
-            # Export first: drawing applies any layout engine, fixing the frame.
-            svg = mpl_to_svg(source, bbox_inches=None)
+        if fit not in ("axes", "content", "none"):
+            raise ValueError(f"fit must be 'content', 'axes', or 'none', got {fit!r}")
+        box = (to_px(x), to_px(y), to_px(w), to_px(h))
+        svg, frame = render_source(source, directory=self.cache_dir, axes=fit == "axes")
+        if frame is not None:
             transform = fit_transform(
-                (to_px(x), to_px(y), to_px(w), to_px(h)),
-                axes_frame(source),
+                box,
+                frame,
                 preserve_aspect_ratio=preserve_aspect_ratio,
                 align=align,
             )
             return self.document.import_svg(svg, id=id, transform=transform)
         if fit == "none":
-            svg = resolve_svg_source(source)
-            box = (to_px(x), to_px(y), to_px(w), to_px(h))
             intrinsic, physical = svg_geometry(svg)
             transform = natural_transform(box, intrinsic, physical, align=align)
             node = self.document.import_svg(svg, id=id, transform=transform)
@@ -399,14 +394,9 @@ class Figure:
             node.set("data-figworks-source-box", f"{vx:g} {vy:g} {vw:g} {vh:g}")
             node.set("data-figworks-allocation", " ".join(f"{value:g}" for value in box))
             return node
-        if fit != "content":
-            raise ValueError(f"fit must be 'content', 'axes', or 'none', got {fit!r}")
         return self.document.place(
-            resolve_svg_source(source),
-            to_px(x),
-            to_px(y),
-            to_px(w),
-            to_px(h),
+            svg,
+            *box,
             id=id,
             preserve_aspect_ratio=preserve_aspect_ratio,
             align=align,

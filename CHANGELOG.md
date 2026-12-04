@@ -11,6 +11,8 @@ Planned version: 0.13.0 (beta).
 
 ### Added
 
+- `Figure(cache_dir=...)` reuses SVGs from sources and builders that provide
+  a versioned `svg_cache_key()`. Sources with unknown inputs render fresh.
 - A Gaussian-beam gallery figure, the first drawn in perspective: the beam
   passes through three cross-sections, each mapping its intensity on one
   shared scale in colour bands lifted into the plane as scene geometry, beside

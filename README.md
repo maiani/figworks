@@ -426,6 +426,12 @@ result = insert({"slot": panel_fig}, fig=mpl_fig)  # swap in vector SVG by id
 Matplotlib exports are made deterministic: FigWorks pins the id salt and drops
 the export date, which otherwise change on every run.
 
+Set `Figure(..., cache_dir=".cache/figworks")` to reuse SVGs across runs
+when a producer supplies a versioned key for its render inputs. Existing
+`panel.add(scene)` calls participate automatically. Ordinary Matplotlib
+figures and sources without a key render fresh.
+See [caching expensive sources](https://figworks.readthedocs.io/en/latest/usage/layout/#caching-expensive-sources).
+
 ## Placeholders and grids
 
 Create named panels without calculating their coordinates:

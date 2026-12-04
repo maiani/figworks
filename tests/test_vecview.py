@@ -342,3 +342,30 @@ def test_a_perspective_scene_composes_but_its_plane_is_refused(tmp_path):
         path = tmp_path / f"perspective.{extension}"
         figure.save(path)
         assert path.stat().st_size > 0
+
+
+def test_keyed_scene_skips_projection_across_placements(scene, tmp_path, monkeypatch):
+    if not hasattr(scene, "svg_cache_key"):
+        pytest.skip("installed VecView predates scene cache keys")
+    original = scene.engine.project
+    projections = []
+
+    def count(*args, **kwargs):
+        projections.append(1)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(type(scene.engine), "project", lambda self, *a, **kw: count(*a, **kw))
+
+    def place(directory, x):
+        figure = Figure(200, 200, cache_dir=directory)
+        figure.panel("a", x, 20, 80, 80).add(scene, id="device")
+        return figure.to_svg_document()
+
+    first = place(tmp_path, 0)
+    moved = place(tmp_path, 10)
+    assert first != moved and len(projections) == 1
+    assert moved == place(None, 10)
+    scene.camera = vecview.OrthographicCamera(10, 30, 60)
+    edited = place(tmp_path, 10)
+    assert edited != moved and len(projections) == 3
+    assert edited == place(None, 10)

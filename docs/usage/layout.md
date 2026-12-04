@@ -59,6 +59,55 @@ Every figure in the [gallery](../gallery/index.md) is laid out this way;
 `examples/transmon_figure.py` spans a device sketch over two columns above
 three Matplotlib panels.
 
+## Caching expensive sources
+
+Set `cache_dir` once on the figure. Placement automatically reuses the SVG of
+a source that supplies a render key. For example, with a VecView version that
+exposes `Scene.svg_cache_key()`:
+
+```python
+from figworks import Figure
+from vecview import OrthographicCamera, Scene
+
+fig = Figure("90mm", "65mm", cache_dir=".cache/figworks")
+panel = fig.panel("device", "14mm", "5mm", "70mm", "48mm")
+scene = Scene(OrthographicCamera(30, 25, 16))
+scene.sphere(1, (0, 0, 0), 1, fill="#4682b4")
+panel.add(scene, id="device-scene")
+fig.label("a", panel.nw)
+fig.save("device.svg")
+```
+
+Moving the panel or editing its letter reuses the scene. Changing its camera,
+geometry, or style produces a different key. Sources with only
+`to_svg_document()` remain fully supported and render on each placement.
+This includes older producer versions. SVG files and strings are placed directly.
+
+### Producer keys
+
+A producer can implement `svg_cache_key() -> str | bytes | None`. Equal keys
+from the same producer must identify identical SVG output. Include the
+renderer revision and every input that can change the result, including the
+contents or revision of any external data. Return `None` whenever an input is
+unknown. VecView supplies a key for static geometry with its built-in cameras
+and engine. Scenes with tracks, custom engines, or foreign SVG elements render
+fresh.
+
+A zero-argument builder passed to `add` runs each time unless it supplies its
+own key. Its returned source may still qualify for reuse. An ordinary
+Matplotlib figure renders fresh. A keyed plot producer can skip both
+construction and rendering by implementing `__call__` to return the plot.
+Its key must cover plot dimensions, data, and any external font or TeX
+inputs used at drawing time. FigWorks also includes its export settings and
+Matplotlib version. For `fit="axes"`, the cached SVG contains the measured
+axes bounds so labels and ticks keep their placement.
+
+Each source version occupies one standalone SVG in the cache directory.
+`Figure.add`, `Panel.add`, `fill`, `fill_plane`, and `fill_slot` share the
+cache. Every placement resolves SVG IDs in the current document. Omit
+`cache_dir` for a clean build or delete the cache directory to reclaim space.
+PDF and PNG exports render the assembled figure each time.
+
 ## Equal cells from SVG sources
 
 Assemble many SVG panels into a single labelled figure with

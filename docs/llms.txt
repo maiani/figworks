@@ -1,0 +1,18 @@
+# FigWorks
+
+> FigWorks composes scientific figures as editable SVG. Use the guide for the operation you are changing and the example for a complete figure script.
+
+## Figure tasks
+
+- [Place and resize panels](https://raw.githubusercontent.com/maiani/figworks/main/docs/usage/layout.md)
+- [Align Matplotlib axes and preserve text size](https://raw.githubusercontent.com/maiani/figworks/main/docs/usage/matplotlib.md)
+- [Place a 3D scene, fill a plane, or attach a label](https://raw.githubusercontent.com/maiani/figworks/main/docs/usage/scenes-3d.md)
+- [Edit SVG elements by ID or class](https://raw.githubusercontent.com/maiani/figworks/main/docs/usage/selectors.md)
+- [Diagnose publication preflight findings](https://raw.githubusercontent.com/maiani/figworks/main/docs/usage/preflight.md)
+- [Export SVG, PDF, and PNG](https://raw.githubusercontent.com/maiani/figworks/main/docs/usage/export.md)
+
+## Runnable examples
+
+- [Graphene bands with aligned plots and 3D panels](https://raw.githubusercontent.com/maiani/figworks/main/examples/graphene_bands.py)
+- [A transmon device, circuit, equations, and spectrum](https://raw.githubusercontent.com/maiani/figworks/main/examples/transmon_figure.py)
+- [Preflight a deliberately flawed figure](https://raw.githubusercontent.com/maiani/figworks/main/examples/publication_preflight.py)

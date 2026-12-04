@@ -5,8 +5,11 @@
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
+python -m pip install --upgrade pip  # --group needs pip 25.1
+python -m pip install -e . --group dev
 ```
+
+With uv, `uv sync --all-extras` installs the same, plus the Plotly extra.
 
 ## Validation
 

@@ -376,7 +376,6 @@ class SVGDocument:
                 self.root,
                 encoding="unicode",
                 pretty_print=True,
-                xml_declaration=False,
             )
         finally:
             self.root.remove(credit)

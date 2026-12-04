@@ -100,7 +100,8 @@ Recommended local setup:
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
+python -m pip install --upgrade pip  # --group needs pip 25.1
+python -m pip install -e . --group dev
 ```
 
 Validation (all must pass before reporting a change complete):

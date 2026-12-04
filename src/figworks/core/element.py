@@ -212,7 +212,8 @@ def _rewrite_references(root: etree._Element, renamed: dict[str, str]) -> None:
 
 def _canonical(node: etree._Element) -> bytes:
     """Serialization that ignores inherited namespace declarations and tail text."""
-    return etree.tostring(node, method="c14n", exclusive=True, with_tail=False)
+    # C14N of an element never includes its tail.
+    return etree.tostring(node, method="c14n", exclusive=True)
 
 
 def resolve_id_collisions(

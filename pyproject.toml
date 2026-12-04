@@ -41,8 +41,10 @@ Issues = "https://github.com/maiani/figworks/issues"
 
 [project.optional-dependencies]
 plotly = ["plotly>=6.1.1", "kaleido>=1"]
+
+[dependency-groups]
 dev = [
-    "lxml-stubs>=0.5",
+    "types-lxml>=2025.3.30",
     "ty>=0.0.84",
     "types-PyYAML",
     "pytest>=8",

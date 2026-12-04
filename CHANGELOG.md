@@ -30,6 +30,8 @@ Planned version: 0.13.0 (beta).
 - FigWorks requires svg.py 1.9, lxml 5, and CairoSVG 2.8 or newer. With an
   older svg.py the figure root carried a stray `extra` attribute, and an older
   CairoSVG cut PNGs a pixel short of the requested size.
+- Development tools are a `dev` dependency group instead of an extra:
+  `python -m pip install -e . --group dev` (pip 25.1 or newer).
 
 ## [0.12.0] - 2026-11-26
 

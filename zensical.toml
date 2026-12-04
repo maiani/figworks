@@ -1,6 +1,6 @@
 [project]
 site_name = "FigWorks"
-site_url = "https://maiani.github.io/figworks/"
+site_url = "http://localhost:8000/"
 site_description = "A Python suite for reproducible, reviewable, and editable scientific figures."
 site_author = "Andrea Maiani"
 

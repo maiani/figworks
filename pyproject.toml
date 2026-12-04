@@ -47,7 +47,7 @@ plotly = ["plotly>=6.1.1", "kaleido>=1"]
 [dependency-groups]
 dev = [
     "types-lxml>=2025.3.30",
-    "ty>=0.0.84",
+    "ty>=1.0.0",
     "types-PyYAML",
     "pytest>=8",
     "ruff>=0.13",

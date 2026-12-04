@@ -27,6 +27,9 @@ Planned version: 0.13.0 (beta).
   `line_arrow`, so the head sits on the end of the arc, as the script meant,
   instead of past it, and the script no longer works out the tangent itself.
   It now needs VecView 0.6 or later.
+- FigWorks requires svg.py 1.9, lxml 5, and CairoSVG 2.8 or newer. With an
+  older svg.py the figure root carried a stray `extra` attribute, and an older
+  CairoSVG cut PNGs a pixel short of the requested size.
 
 ## [0.12.0] - 2026-11-26
 
